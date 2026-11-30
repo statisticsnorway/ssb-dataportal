@@ -16,90 +16,90 @@ info:
     url: https://creativecommons.org/licenses/by/4.0/deed.no
   version: "0.1"
 security:
-- keycloak-token: []
+  - keycloak-token: []
 tags:
-- name: Data Files
-  description: Maintain and retrieve metadata about Data Files.
-- name: Datasets
-  description: Retrieve metadata about Datasets.
-- name: Data Products
-  description: Retrieve metadata about Data Products.
+  - name: Data Files
+    description: Maintain and retrieve metadata about Data Files.
+  - name: Datasets
+    description: Retrieve metadata about Datasets.
+  - name: Data Products
+    description: Retrieve metadata about Data Products.
 paths:
   /data-files:
     get:
       tags:
-      - Data Files
+        - Data Files
       operationId: listDataFiles
       parameters:
-      - name: dataset-id
-        in: query
-        explode: false
-        schema:
-          type: string
-          format: uuid
-          nullable: true
-      - name: storage-category
-        in: query
-        explode: false
-        schema:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/StorageCategory"
-      - name: variable-ids
-        in: query
-        explode: false
-        schema:
-          type: array
-          nullable: true
-          items:
+        - name: dataset-id
+          in: query
+          explode: false
+          schema:
             type: string
             format: uuid
-      - name: variable-short-name
-        in: query
-        explode: false
-        schema:
-          type: string
-          nullable: true
-      - name: contains-data-from
-        in: query
-        explode: false
-        schema:
-          type: string
-          format: date
-          nullable: true
-      - name: contains-data-until
-        in: query
-        explode: false
-        schema:
-          type: string
-          format: date
-          nullable: true
-      - name: storage-location-name
-        in: query
-        explode: false
-        schema:
-          type: string
-          nullable: true
-      - name: has-variables
-        in: query
-        explode: false
-        schema:
-          type: boolean
-          nullable: true
-      - name: page
-        in: query
-        explode: false
-        schema:
-          type: integer
-          format: int32
-          default: 0
-      - name: page-size
-        in: query
-        explode: false
-        schema:
-          type: integer
-          format: int32
-          default: 100
+            nullable: true
+        - name: storage-category
+          in: query
+          explode: false
+          schema:
+            nullable: true
+            allOf:
+              - $ref: "#/components/schemas/StorageCategory"
+        - name: variable-ids
+          in: query
+          explode: false
+          schema:
+            type: array
+            nullable: true
+            items:
+              type: string
+              format: uuid
+        - name: variable-short-name
+          in: query
+          explode: false
+          schema:
+            type: string
+            nullable: true
+        - name: contains-data-from
+          in: query
+          explode: false
+          schema:
+            type: string
+            format: date
+            nullable: true
+        - name: contains-data-until
+          in: query
+          explode: false
+          schema:
+            type: string
+            format: date
+            nullable: true
+        - name: storage-location-name
+          in: query
+          explode: false
+          schema:
+            type: string
+            nullable: true
+        - name: has-variables
+          in: query
+          explode: false
+          schema:
+            type: boolean
+            nullable: true
+        - name: page
+          in: query
+          explode: false
+          schema:
+            type: integer
+            format: int32
+            default: 0
+        - name: page-size
+          in: query
+          explode: false
+          schema:
+            type: integer
+            format: int32
+            default: 100
       responses:
         "200":
           description: "List Dapla Data Files. Timestamps are returned in UTC. Files\
@@ -115,7 +115,7 @@ paths:
                 $ref: "#/components/schemas/DaplaDataFilePageResponse"
     post:
       tags:
-      - Data Files
+        - Data Files
       operationId: createOrUpdateDaplaDataFile
       requestBody:
         content:
@@ -157,8 +157,8 @@ paths:
                     title: Constraint Violation
                     status: 400
                     violations:
-                    - field: classificationReference
-                      message: Code incorrect is not a valid classification id
+                      - field: classificationReference
+                        message: Code incorrect is not a valid classification id
         "409":
           description: The supplied job is no longer the active task for the bucket.
           content:
@@ -170,26 +170,27 @@ paths:
                   value:
                     type: about:blank
                     status: 409
-                    detail: Job 01JD8XQ2 is no longer the active job for task SHARED:PROD:ssb-dapla-example-data-produkt-prod.
+                    detail:
+                      Job 01JD8XQ2 is no longer the active job for task SHARED:PROD:ssb-dapla-example-data-produkt-prod.
                       The active job is 01JD9ZR7.
       security:
-      - metamapper-datadoc-m2m: []
+        - metamapper-datadoc-m2m: []
   /data-files/{file-path}:
     get:
       tags:
-      - Data Files
+        - Data Files
       operationId: getDataFileByFilePath
       parameters:
-      - name: file-path
-        in: path
-        required: true
-        schema:
-          type: string
-        content:
-          application/json:
-            examples:
-              example:
-                value: gs://ssb-staging-dapla-felles-data-delt/datadoc/utdata/person-data_p2021_p2022_v2.parquet
+        - name: file-path
+          in: path
+          required: true
+          schema:
+            type: string
+          content:
+            application/json:
+              examples:
+                example:
+                  value: gs://ssb-staging-dapla-felles-data-delt/datadoc/utdata/person-data_p2021_p2022_v2.parquet
       responses:
         "200":
           description: Get the Dapla Data File by its file path.
@@ -216,19 +217,19 @@ paths:
   /data-files/{file-path}/variables:
     post:
       tags:
-      - Data Files
+        - Data Files
       operationId: registerDataFileVariables
       parameters:
-      - name: file-path
-        in: path
-        required: true
-        schema:
-          type: string
-        content:
-          application/json:
-            examples:
-              example:
-                value: gs://ssb-staging-dapla-felles-data-delt/datadoc/utdata/person-data_p2021_p2022_v2.parquet
+        - name: file-path
+          in: path
+          required: true
+          schema:
+            type: string
+          content:
+            application/json:
+              examples:
+                example:
+                  value: gs://ssb-staging-dapla-felles-data-delt/datadoc/utdata/person-data_p2021_p2022_v2.parquet
       requestBody:
         content:
           application/json:
@@ -238,22 +239,22 @@ paths:
               variables:
                 value:
                   variables:
-                  - name: person_id
-                    repetition_type: REQUIRED
-                    physical_type: INT64
-                  - name: tags
-                    repetition_type: OPTIONAL
-                    logical_type:
-                      type: LIST
-                    children:
-                    - name: list
-                      repetition_type: REPEATED
+                    - name: person_id
+                      repetition_type: REQUIRED
+                      physical_type: INT64
+                    - name: tags
+                      repetition_type: OPTIONAL
+                      logical_type:
+                        type: LIST
                       children:
-                      - name: element
-                        repetition_type: OPTIONAL
-                        physical_type: BYTE_ARRAY
-                        logical_type:
-                          type: STRING
+                        - name: list
+                          repetition_type: REPEATED
+                          children:
+                            - name: element
+                              repetition_type: OPTIONAL
+                              physical_type: BYTE_ARRAY
+                              logical_type:
+                                type: STRING
         required: true
       responses:
         "200":
@@ -282,8 +283,8 @@ paths:
                     title: Constraint Violation
                     status: 400
                     violations:
-                    - field: classificationReference
-                      message: Code incorrect is not a valid classification id
+                      - field: classificationReference
+                        message: Code incorrect is not a valid classification id
         "404":
           description: Not found
           content:
@@ -298,20 +299,20 @@ paths:
                     detail: Not found
                     parameters: {}
       security:
-      - metamapper-datadoc-m2m: []
+        - metamapper-datadoc-m2m: []
   /data-products:
     get:
       tags:
-      - Data Products
+        - Data Products
       operationId: listDataProducts
       parameters:
-      - name: productType
-        in: query
-        explode: false
-        schema:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/DataProductType"
+        - name: productType
+          in: query
+          explode: false
+          schema:
+            nullable: true
+            allOf:
+              - $ref: "#/components/schemas/DataProductType"
       responses:
         "200":
           description: List Data Products.
@@ -329,14 +330,14 @@ paths:
   /data-products/{short-name}:
     get:
       tags:
-      - Data Products
+        - Data Products
       operationId: getDataProductByShortName
       parameters:
-      - name: short-name
-        in: path
-        required: true
-        schema:
-          type: string
+        - name: short-name
+          in: path
+          required: true
+          schema:
+            type: string
       responses:
         "200":
           description: Get the Data Product by its short name.
@@ -363,42 +364,42 @@ paths:
   /datasets:
     get:
       tags:
-      - Datasets
+        - Datasets
       operationId: listDatasets
       parameters:
-      - name: product-short-name
-        in: query
-        explode: false
-        schema:
-          type: string
-          nullable: true
-      - name: storage-location
-        in: query
-        explode: false
-        schema:
-          type: string
-          nullable: true
-      - name: storage-category
-        in: query
-        explode: false
-        schema:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/StorageCategory"
-      - name: page
-        in: query
-        explode: false
-        schema:
-          type: integer
-          format: int32
-          default: 0
-      - name: page-size
-        in: query
-        explode: false
-        schema:
-          type: integer
-          format: int32
-          default: 100
+        - name: product-short-name
+          in: query
+          explode: false
+          schema:
+            type: string
+            nullable: true
+        - name: storage-location
+          in: query
+          explode: false
+          schema:
+            type: string
+            nullable: true
+        - name: storage-category
+          in: query
+          explode: false
+          schema:
+            nullable: true
+            allOf:
+              - $ref: "#/components/schemas/StorageCategory"
+        - name: page
+          in: query
+          explode: false
+          schema:
+            type: integer
+            format: int32
+            default: 0
+        - name: page-size
+          in: query
+          explode: false
+          schema:
+            type: integer
+            format: int32
+            default: 100
       responses:
         "200":
           description: List Datasets.
@@ -412,15 +413,15 @@ paths:
   /datasets/{id}:
     get:
       tags:
-      - Datasets
+        - Datasets
       operationId: getDatasetById
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
       responses:
         "200":
           description: Get a Dataset by ID.
@@ -446,19 +447,19 @@ paths:
                     parameters: {}
     delete:
       tags:
-      - Datasets
+        - Datasets
       summary: Delete a dataset.
       description: Delete a dataset. Also deletes the data files which make up this
         dataset. May delete a data product if this is the only dataset which is part
         of the product.
       operationId: deleteDatasetById
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
       responses:
         "200":
           description: Delete a Dataset by ID.
@@ -476,53 +477,53 @@ paths:
                     detail: Not found
                     parameters: {}
       security:
-      - keycloak-token: []
+        - keycloak-token: []
   /datasets/{id}/variables:
     get:
       tags:
-      - Datasets
+        - Datasets
       operationId: listDatasetVariables
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-      - name: variable-short-name
-        in: query
-        explode: false
-        schema:
-          type: string
-          nullable: true
-      - name: contains-data-from
-        in: query
-        explode: false
-        schema:
-          type: string
-          format: date
-          nullable: true
-      - name: contains-data-until
-        in: query
-        explode: false
-        schema:
-          type: string
-          format: date
-          nullable: true
-      - name: page
-        in: query
-        explode: false
-        schema:
-          type: integer
-          format: int32
-          default: 0
-      - name: page-size
-        in: query
-        explode: false
-        schema:
-          type: integer
-          format: int32
-          default: 100
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: variable-short-name
+          in: query
+          explode: false
+          schema:
+            type: string
+            nullable: true
+        - name: contains-data-from
+          in: query
+          explode: false
+          schema:
+            type: string
+            format: date
+            nullable: true
+        - name: contains-data-until
+          in: query
+          explode: false
+          schema:
+            type: string
+            format: date
+            nullable: true
+        - name: page
+          in: query
+          explode: false
+          schema:
+            type: integer
+            format: int32
+            default: 0
+        - name: page-size
+          in: query
+          explode: false
+          schema:
+            type: integer
+            format: int32
+            default: 100
       responses:
         "200":
           description: List the variables belonging to a dataset.
@@ -554,8 +555,8 @@ paths:
                     title: Constraint Violation
                     status: 400
                     violations:
-                    - field: classificationReference
-                      message: Code incorrect is not a valid classification id
+                      - field: classificationReference
+                        message: Code incorrect is not a valid classification id
         "404":
           description: Not found
           content:
@@ -572,29 +573,29 @@ paths:
   /reports/naming-violations:
     get:
       tags:
-      - Reports
+        - Reports
       operationId: namingViolations
       parameters:
-      - name: include-violations
-        in: query
-        explode: false
-        schema:
-          type: boolean
-          default: false
-      - name: page
-        in: query
-        explode: false
-        schema:
-          type: integer
-          format: int32
-          default: 0
-      - name: page-size
-        in: query
-        explode: false
-        schema:
-          type: integer
-          format: int32
-          default: 100
+        - name: include-violations
+          in: query
+          explode: false
+          schema:
+            type: boolean
+            default: false
+        - name: page
+          in: query
+          explode: false
+          schema:
+            type: integer
+            format: int32
+            default: 0
+        - name: page-size
+          in: query
+          explode: false
+          schema:
+            type: integer
+            format: int32
+            default: 100
       responses:
         "200":
           description: Naming violation report
@@ -602,15 +603,15 @@ paths:
             application/json:
               schema:
                 oneOf:
-                - $ref: "#/components/schemas/NamingViolationResponse"
-                - $ref: "#/components/schemas/NamingViolationSummaryResponse"
+                  - $ref: "#/components/schemas/NamingViolationResponse"
+                  - $ref: "#/components/schemas/NamingViolationSummaryResponse"
               examples:
                 Full report:
                   value:
                     reportedAt: 2026-09-16T16:00:00+02:00
                     numberOfViolations: 3
                     violations:
-                    - filePath: gs://ssb-staging-dapla-felles-data-delt/datadoc/utdata/person-data_p2021_p2022_v2.parquet
+                      - filePath: gs://ssb-staging-dapla-felles-data-delt/datadoc/utdata/person-data_p2021_p2022_v2.parquet
                 Summary report:
                   value:
                     reportedAt: 2026-09-16T16:00:00+02:00
@@ -618,29 +619,29 @@ paths:
   /reports/rejected-files:
     get:
       tags:
-      - Reports
+        - Reports
       operationId: rejectedDataFiles
       parameters:
-      - name: include-violations
-        in: query
-        explode: false
-        schema:
-          type: boolean
-          default: false
-      - name: page
-        in: query
-        explode: false
-        schema:
-          type: integer
-          format: int32
-          default: 0
-      - name: page-size
-        in: query
-        explode: false
-        schema:
-          type: integer
-          format: int32
-          default: 100
+        - name: include-violations
+          in: query
+          explode: false
+          schema:
+            type: boolean
+            default: false
+        - name: page
+          in: query
+          explode: false
+          schema:
+            type: integer
+            format: int32
+            default: 0
+        - name: page-size
+          in: query
+          explode: false
+          schema:
+            type: integer
+            format: int32
+            default: 100
       responses:
         "200":
           description: Rejected files report
@@ -648,15 +649,15 @@ paths:
             application/json:
               schema:
                 oneOf:
-                - $ref: "#/components/schemas/NamingViolationResponse"
-                - $ref: "#/components/schemas/NamingViolationSummaryResponse"
+                  - $ref: "#/components/schemas/NamingViolationResponse"
+                  - $ref: "#/components/schemas/NamingViolationSummaryResponse"
               examples:
                 Full report:
                   value:
                     reportedAt: 2026-09-16T16:00:00+02:00
                     numberOfViolations: 3
                     violations:
-                    - filePath: gs://ssb-staging-dapla-felles-data-delt/datadoc/utdata/person-data_p2021_p2022_v2.parquet
+                      - filePath: gs://ssb-staging-dapla-felles-data-delt/datadoc/utdata/person-data_p2021_p2022_v2.parquet
                 Summary report:
                   value:
                     reportedAt: 2026-09-16T16:00:00+02:00
@@ -664,14 +665,14 @@ paths:
   /tasks/{task-id}:
     post:
       tags:
-      - Task Registration
+        - Task Registration
       operationId: registerTask
       parameters:
-      - name: task-id
-        in: path
-        required: true
-        schema:
-          type: string
+        - name: task-id
+          in: path
+          required: true
+          schema:
+            type: string
       requestBody:
         content:
           application/json:
@@ -727,8 +728,8 @@ paths:
                     title: Constraint Violation
                     status: 400
                     violations:
-                    - field: classificationReference
-                      message: Code incorrect is not a valid classification id
+                      - field: classificationReference
+                        message: Code incorrect is not a valid classification id
         "409":
           description: The supplied job is no longer the active task for the bucket.
           content:
@@ -740,10 +741,11 @@ paths:
                   value:
                     type: about:blank
                     status: 409
-                    detail: Job 01JD8XQ2 is no longer the active job for task SHARED:PROD:ssb-dapla-example-data-produkt-prod.
+                    detail:
+                      Job 01JD8XQ2 is no longer the active job for task SHARED:PROD:ssb-dapla-example-data-produkt-prod.
                       The active job is 01JD9ZR7.
       security:
-      - metamapper-datadoc-m2m: []
+        - metamapper-datadoc-m2m: []
 components:
   schemas:
     Assessment:
@@ -751,12 +753,12 @@ components:
       description: Describes the confidentiality level implied by where a dataset
         is stored in the Dapla folder structure.
       enum:
-      - SENSITIVE
-      - PROTECTED
-      - OPEN
+        - SENSITIVE
+        - PROTECTED
+        - OPEN
     CreateDaplaDataFile:
       required:
-      - file_path
+        - file_path
       type: object
       properties:
         file_path:
@@ -794,7 +796,7 @@ components:
         \ without task tracking."
     CreateDataFileVariables:
       required:
-      - variables
+        - variables
       type: object
       properties:
         variables:
@@ -814,9 +816,9 @@ components:
         ] is the active job for \\[taskId\\]."
     DaplaDataFileDTO:
       required:
-      - file_name
-      - file_path
-      - naming_standard_violations
+        - file_name
+        - file_path
+        - naming_standard_violations
       type: object
       properties:
         file_path:
@@ -834,7 +836,7 @@ components:
         file_type:
           nullable: true
           allOf:
-          - $ref: "#/components/schemas/FileType"
+            - $ref: "#/components/schemas/FileType"
         data_last_modified_at:
           type: string
           description: "The last modified timestamp of the data file, as reported\
@@ -864,7 +866,7 @@ components:
         product_type:
           nullable: true
           allOf:
-          - $ref: "#/components/schemas/DataProductType"
+            - $ref: "#/components/schemas/DataProductType"
         product_short_name:
           type: string
           description: "The identifier of the product this data file belongs to, sourced\
@@ -876,15 +878,15 @@ components:
         storage_category:
           nullable: true
           allOf:
-          - $ref: "#/components/schemas/StorageCategory"
+            - $ref: "#/components/schemas/StorageCategory"
         assessment:
           nullable: true
           allOf:
-          - $ref: "#/components/schemas/Assessment"
+            - $ref: "#/components/schemas/Assessment"
         dataset_state:
           nullable: true
           allOf:
-          - $ref: "#/components/schemas/DatasetState"
+            - $ref: "#/components/schemas/DatasetState"
         data_file_version:
           type: integer
           description: "The version of the data file. Versions correspond to structural\
@@ -906,7 +908,7 @@ components:
         period_type:
           nullable: true
           allOf:
-          - $ref: "#/components/schemas/PeriodFormat"
+            - $ref: "#/components/schemas/PeriodFormat"
         owner:
           type: string
           description: The uniform name of the Dapla team which owns the data file.
@@ -923,11 +925,11 @@ components:
         file to clients.
     DaplaDataFilePageResponse:
       required:
-      - data_files
-      - has_next
-      - page
-      - page_size
-      - total_data_files
+        - data_files
+        - has_next
+        - page
+        - page_size
+        - total_data_files
       type: object
       properties:
         data_files:
@@ -947,13 +949,13 @@ components:
           type: boolean
     DataProductDTO:
       required:
-      - contains_valid_datasets
+        - contains_valid_datasets
       type: object
       properties:
         product_type:
           nullable: true
           allOf:
-          - $ref: "#/components/schemas/DataProductType"
+            - $ref: "#/components/schemas/DataProductType"
         product_short_name:
           type: string
           description: The identifier of this product.
@@ -974,23 +976,23 @@ components:
       type: string
       description: The type of data product.
       enum:
-      - OTHER_DATA_PRODUCT
-      - STATISTIC_PRODUCT
+        - OTHER_DATA_PRODUCT
+        - STATISTIC_PRODUCT
       x-enum-descriptions:
-      - An other data product is a collection of related data files that are produced
-        and maintained by a Dapla team. All data which does not directly contribute
-        to publication of a statistic on ssb.no is defined as a Data Product.
-      - "A statistic product is a collection of related data files that are produced\
-        \ and maintained by a Dapla team, and directly contribute to publication of\
-        \ a statistic on ssb.no. The list of all statistic products is defined by\
-        \ the Statistic Register."
+        - An other data product is a collection of related data files that are produced
+          and maintained by a Dapla team. All data which does not directly contribute
+          to publication of a statistic on ssb.no is defined as a Data Product.
+        - "A statistic product is a collection of related data files that are produced\
+          \ and maintained by a Dapla team, and directly contribute to publication of\
+          \ a statistic on ssb.no. The list of all statistic products is defined by\
+          \ the Statistic Register."
     DatasetDTO:
       required:
-      - dataset_state
-      - has_naming_standard_violations
-      - product_short_name
-      - short_description
-      - storage_location_name
+        - dataset_state
+        - has_naming_standard_violations
+        - product_short_name
+        - short_description
+        - storage_location_name
       type: object
       properties:
         id:
@@ -1012,7 +1014,7 @@ components:
         assessment:
           nullable: true
           allOf:
-          - $ref: "#/components/schemas/Assessment"
+            - $ref: "#/components/schemas/Assessment"
         dataset_state:
           $ref: "#/components/schemas/DatasetState"
         owner:
@@ -1025,20 +1027,20 @@ components:
         storage_category:
           nullable: true
           allOf:
-          - $ref: "#/components/schemas/StorageCategory"
+            - $ref: "#/components/schemas/StorageCategory"
         period_type:
           nullable: true
           allOf:
-          - $ref: "#/components/schemas/PeriodType"
+            - $ref: "#/components/schemas/PeriodType"
       description: A Dataset is a group of data files within one product and state
         with the same short description.
     DatasetPageResponse:
       required:
-      - datasets
-      - has_next
-      - page
-      - page_size
-      - total_datasets
+        - datasets
+        - has_next
+        - page
+        - page_size
+        - total_datasets
       type: object
       properties:
         datasets:
@@ -1061,15 +1063,15 @@ components:
       description: Represents the processing state of a dataset as expressed in the
         Dapla path structure.
       enum:
-      - SOURCE_DATA
-      - INPUT_DATA
-      - PROCESSED_DATA
-      - STATISTICS
-      - OUTPUT_DATA
+        - SOURCE_DATA
+        - INPUT_DATA
+        - PROCESSED_DATA
+        - STATISTICS
+        - OUTPUT_DATA
     DatasetVariableDTO:
       required:
-      - id
-      - short_name
+        - id
+        - short_name
       type: object
       properties:
         id:
@@ -1080,18 +1082,18 @@ components:
         physical_type:
           nullable: true
           allOf:
-          - $ref: "#/components/schemas/PhysicalType"
+            - $ref: "#/components/schemas/PhysicalType"
         logical_type:
           nullable: true
           allOf:
-          - $ref: "#/components/schemas/LogicalTypeKind"
+            - $ref: "#/components/schemas/LogicalTypeKind"
     DatasetVariablePageResponse:
       required:
-      - has_next
-      - page
-      - page_size
-      - total_variables
-      - variables
+        - has_next
+        - page
+        - page_size
+        - total_variables
+        - variables
       type: object
       properties:
         variables:
@@ -1114,16 +1116,16 @@ components:
       type: string
       description: Represents the physical file format of a dataset file.
       enum:
-      - PARQUET
-      - PARQUET_GZIP
-      - PARQUET_PARTITIONED
-      - CSV
-      - JSON
-      - XML
-      - XLSX
+        - PARQUET
+        - PARQUET_GZIP
+        - PARQUET_PARTITIONED
+        - CSV
+        - JSON
+        - XML
+        - XLSX
     LogicalType:
       required:
-      - type
+        - type
       type: object
       properties:
         type:
@@ -1155,7 +1157,7 @@ components:
           description: TIME and TIMESTAMP.
           nullable: true
           allOf:
-          - $ref: "#/components/schemas/TimeUnit"
+            - $ref: "#/components/schemas/TimeUnit"
       description: "A logical type annotation, with the parameters belonging to its\
         \ \\[type\\] if it has any."
     LogicalTypeKind:
@@ -1164,28 +1166,28 @@ components:
         \ reports. They are named as in Parquet's \\`parquet.thrift\\`, so Hardwood's\
         \ \\`NullType\\` is \\`UNKNOWN\\` and its \\`IntType\\` is \\`INTEGER\\`."
       enum:
-      - STRING
-      - ENUM
-      - JSON
-      - BSON
-      - UUID
-      - DATE
-      - DECIMAL
-      - INTEGER
-      - TIME
-      - TIMESTAMP
-      - FLOAT16
-      - LIST
-      - MAP
-      - UNKNOWN
-      - VARIANT
-      - GEOMETRY
-      - GEOGRAPHY
-      - INTERVAL
+        - STRING
+        - ENUM
+        - JSON
+        - BSON
+        - UUID
+        - DATE
+        - DECIMAL
+        - INTEGER
+        - TIME
+        - TIMESTAMP
+        - FLOAT16
+        - LIST
+        - MAP
+        - UNKNOWN
+        - VARIANT
+        - GEOMETRY
+        - GEOGRAPHY
+        - INTERVAL
     NamingViolation:
       required:
-      - path
-      - reasons
+        - path
+        - reasons
       type: object
       properties:
         path:
@@ -1196,12 +1198,12 @@ components:
             type: string
     NamingViolationResponse:
       required:
-      - has_next
-      - number_of_violations
-      - page
-      - page_size
-      - reported_at
-      - violations
+        - has_next
+        - number_of_violations
+        - page
+        - page_size
+        - reported_at
+        - violations
       type: object
       properties:
         reported_at:
@@ -1223,8 +1225,8 @@ components:
           type: boolean
     NamingViolationSummaryResponse:
       required:
-      - number_of_violations
-      - reported_at
+        - number_of_violations
+        - reported_at
       type: object
       properties:
         reported_at:
@@ -1235,93 +1237,93 @@ components:
     OperationType:
       type: string
       enum:
-      - LIST_OBJECTS
-      - EXTRACT_VARIABLES
+        - LIST_OBJECTS
+        - EXTRACT_VARIABLES
     PeriodFormat:
       type: string
       description: The category of time period that a data file covers.
       enum:
-      - YEAR
-      - YEAR_MONTH
-      - YEAR_MONTH_DAY
-      - YEAR_WEEK
-      - BIMESTER
-      - QUARTER
-      - TRIANNUAL
-      - HALF_YEAR
+        - YEAR
+        - YEAR_MONTH
+        - YEAR_MONTH_DAY
+        - YEAR_WEEK
+        - BIMESTER
+        - QUARTER
+        - TRIANNUAL
+        - HALF_YEAR
     PeriodType:
       type: string
       enum:
-      - YEAR
-      - MONTH
-      - DAY
-      - WEEK
-      - BIMESTER
-      - QUARTER
-      - TRIANNUAL
-      - HALF_YEAR
+        - YEAR
+        - MONTH
+        - DAY
+        - WEEK
+        - BIMESTER
+        - QUARTER
+        - TRIANNUAL
+        - HALF_YEAR
       x-enum-descriptions:
-      - The data file covers a single year.
-      - The data file covers a single month.
-      - The data file covers a single day.
-      - The data file covers a single week.
-      - The data file covers a two-month period.
-      - The data file covers a three-month period.
-      - The data file covers a four-month period.
-      - The data file covers a six-month period.
+        - The data file covers a single year.
+        - The data file covers a single month.
+        - The data file covers a single day.
+        - The data file covers a single week.
+        - The data file covers a two-month period.
+        - The data file covers a three-month period.
+        - The data file covers a four-month period.
+        - The data file covers a six-month period.
     PhysicalType:
       type: string
       description: "The physical types accepted by the API. These are the Parquet\
         \ physical types, which are the actual types of the data stored in the file."
       enum:
-      - BOOLEAN
-      - INT32
-      - INT64
-      - INT96
-      - FLOAT
-      - DOUBLE
-      - BYTE_ARRAY
-      - FIXED_LEN_BYTE_ARRAY
+        - BOOLEAN
+        - INT32
+        - INT64
+        - INT96
+        - FLOAT
+        - DOUBLE
+        - BYTE_ARRAY
+        - FIXED_LEN_BYTE_ARRAY
     RepetitionType:
       type: string
       enum:
-      - REQUIRED
-      - OPTIONAL
-      - REPEATED
+        - REQUIRED
+        - OPTIONAL
+        - REPEATED
       x-enum-descriptions:
-      - This field is required (can not be null) and each row has exactly 1 value.
-      - The field is optional (can be null) and each row has 0 or 1 values.
-      - The field is repeated and can contain 0 or more values
+        - This field is required (can not be null) and each row has exactly 1 value.
+        - The field is optional (can be null) and each row has 0 or 1 values.
+        - The field is repeated and can contain 0 or more values
     StorageCategory:
       type: string
       description: Describes the kind of Dapla bucket a data file is stored in.
       enum:
-      - SOURCE
-      - PRODUCT
-      - SHARED
+        - SOURCE
+        - PRODUCT
+        - SHARED
     TaskCommand:
       type: string
       enum:
-      - start
-      - complete
-      - partial
-      - aborted
+        - start
+        - complete
+        - partial
+        - aborted
       x-enum-descriptions:
-      - The job is now the only one permitted to write data files for the task.
-      - "The job has finished reporting data files for the task. Every file the task\
-        \ had claimed which this job did not report is deleted, along with any dataset\
-        \ and data product left empty. Only send this after an exhaustive, successful\
-        \ listing of the source: an incomplete listing is indistinguishable from data\
-        \ having been removed, and will be acted on as such. The job stays active\
-        \ afterwards. Completing prunes metadata, it does not close the task."
-      - The job has failed before reporting all data files.
-      - The job has aborted before reporting any data files.
+        - The job is now the only one permitted to write data files for the task.
+        - "The job has finished reporting data files for the task. Every file the task\
+          \ had claimed which this job did not report is deleted, along with any dataset\
+          \ and data product left empty. Only send this after an exhaustive, successful\
+          \ listing of the source: an incomplete listing is indistinguishable from data\
+          \ having been removed, and will be acted on as such. The job stays active\
+          \ afterwards. Completing prunes metadata, it does not close the task."
+        - The job has failed before reporting all data files.
+        - The job has aborted before reporting any data files.
       x-type: String
     TaskRegistration:
       required:
-      - command
-      - job_id
-      - operation_type
+        - command
+        - job_id
+        - operation_type
       type: object
       properties:
         command:
@@ -1336,13 +1338,13 @@ components:
     TimeUnit:
       type: string
       enum:
-      - MILLIS
-      - MICROS
-      - NANOS
+        - MILLIS
+        - MICROS
+        - NANOS
     VariableNode:
       required:
-      - name
-      - repetition_type
+        - name
+        - repetition_type
       type: object
       properties:
         name:
@@ -1354,11 +1356,11 @@ components:
         physical_type:
           nullable: true
           allOf:
-          - $ref: "#/components/schemas/PhysicalType"
+            - $ref: "#/components/schemas/PhysicalType"
         logical_type:
           nullable: true
           allOf:
-          - $ref: "#/components/schemas/LogicalType"
+            - $ref: "#/components/schemas/LogicalType"
         children:
           type: array
           nullable: true

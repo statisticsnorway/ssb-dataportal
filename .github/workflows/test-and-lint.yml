@@ -1,7 +1,7 @@
 name: Test and lint
 on:
   push:
-    branches: [main]
+    branches: [ main ]
     paths-ignore:
       - .agents/**
       - .nais/**
@@ -17,7 +17,7 @@ on:
       - README.md
       - SECURITY.md
   pull_request:
-    branches: [main]
+    branches: [ main ]
     paths-ignore:
       - .agents/**
       - .nais/**
@@ -129,8 +129,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shardIndex: [1, 2, 3, 4]
-        shardTotal: [4]
+        shardIndex: [ 1, 2, 3, 4 ]
+        shardTotal: [ 4 ]
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
       - name: Install pnpm
@@ -157,7 +157,7 @@ jobs:
           path: results/e2e-coverage/
 
   merge-e2e-results:
-    needs: [e2e-tests]
+    needs: [ e2e-tests ]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
@@ -338,7 +338,7 @@ jobs:
 
   sonarqube:
     if: github.actor != 'dependabot[bot]'
-    needs: [unit-tests, merge-e2e-results]
+    needs: [ unit-tests, merge-e2e-results ]
     permissions:
       contents: read
       actions: read
