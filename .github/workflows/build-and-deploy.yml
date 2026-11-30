@@ -146,7 +146,7 @@ jobs:
 
   mabl-test:
     name: Mabl (test)
-    needs: [deploy-test, changes]
+    needs: [ deploy-test, changes ]
     if: github.event_name == 'push' && needs.deploy-test.result == 'success'
     permissions:
       contents: "read"
