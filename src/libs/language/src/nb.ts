@@ -519,7 +519,8 @@ export const nb = {
 
   // Labels specific to variable definitions
   variableDefinition: {
-    aboutVariable: 'Om variabelen',
+    definition: 'Definisjon',
+    details: 'Detaljer',
     comment: 'Kommentar',
     contact: 'Kontakt',
     documentation: 'Dokumentasjon',

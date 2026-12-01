@@ -520,7 +520,8 @@ export const nn = {
   },
 
   variableDefinition: {
-    aboutVariable: 'Om variabelen',
+    definition: 'Definisjon',
+    details: 'Detaljar',
     comment: 'Kommentar',
     contact: 'Kontakt',
     documentation: 'Dokumentasjon',

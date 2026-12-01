@@ -523,7 +523,8 @@ export const en = {
   },
 
   variableDefinition: {
-    aboutVariable: 'About the variable',
+    definition: 'Definition',
+    details: 'Details',
     comment: 'Comment',
     contact: 'Contact',
     documentation: 'Documentation',

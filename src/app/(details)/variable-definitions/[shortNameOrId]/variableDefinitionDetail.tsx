@@ -6,6 +6,7 @@ import { tabsData } from '@/app/(services)/tabs';
 import { useAuthContext } from '@/app/authContext';
 import { DataportalBreadcrumbs } from '@/components/dataportal-breadcrumbs';
 import { DetailsList } from '@/components/details-list';
+import { DetailsCard } from '@/components/details-list/detailsCard';
 import { CopyTag } from '@/components/tag-components/copy-tag';
 import { StatusTag } from '@/components/tag-components/statusTag';
 import { RenderedView } from '@/libs/data-access/variable-definitions/internal';
@@ -44,7 +45,9 @@ export default function VariableDefinitionDetail({
           {variableDefinition.name}
         </Heading>
         <CopyTag text={variableDefinition.short_name} size='lg' />
-        <Paragraph className={`${styles.definition} ingress`}>{variableDefinition.definition}</Paragraph>
+        <DetailsCard title={localization.variableDefinition.definition}>
+          <Paragraph className={styles.definition}>{variableDefinition.definition}</Paragraph>
+        </DetailsCard>
         {isAuthenticated && <StatusTag variableStatus={variableDefinition.variable_status} />}
         {variableDefinition.comment ? (
           <Card className={styles.commentCard}>
@@ -57,7 +60,7 @@ export default function VariableDefinitionDetail({
           </Card>
         ) : null}
         <DetailsList
-          title={localization.variableDefinition.aboutVariable}
+          title={localization.variableDefinition.details}
           content={mapAboutVariableItems(variableDefinition, isAuthenticated, apiDocsBaseUrl)}
           popoverContent={localization.variableDefinition.unitTypeInfo}
         />
