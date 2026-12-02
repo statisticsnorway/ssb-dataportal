@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { AppNotFoundState } from '@/components/app-state';
 import { DetailsList } from '@/components/details-list';
+import { DetailsCard } from '@/components/details-list/detailsCard';
 import { ClassificationWithLanguage } from '@/libs/data/classifications/classificationData';
 import { fetchVersionById } from '@/libs/data/classifications/versionsData';
 import { ClassificationVersionResource } from '@/libs/data-access/klass/models/ClassificationVersionResource';
@@ -152,12 +153,14 @@ export function VersionView({
           {localization.classification.language.missingInSelectedLanguage}
         </Alert>
       )}
-      <p
-        className={styles.introduction}
-        {...(classification.fallbackLanguage ? { lang: classification.fallbackLanguage } : {})}
-      >
-        {displayedVersion?.introduction ?? localization.noDataPlaceholder}
-      </p>
+      <DetailsCard title={localization.versions.description ?? 'Dummy tittel'} headingLevel={2}>
+        <p
+          className={styles.introduction}
+          {...(classification.fallbackLanguage ? { lang: classification.fallbackLanguage } : {})}
+        >
+          {displayedVersion?.introduction ?? localization.noDataPlaceholder}
+        </p>
+      </DetailsCard>
       <Tabs
         value={activeTab.id}
         onChange={(value) => {
