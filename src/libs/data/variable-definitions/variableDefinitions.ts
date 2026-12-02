@@ -66,7 +66,7 @@ function createVardefConfiguration(token: string): Configuration {
     },
   } as ConfigurationParameters;
 
-  const basePath = process.env.METADATA_API_BASE_PATH;
+  const basePath = process.env.VARDEF_API_BASE_PATH;
   if (basePath) {
     configParams.basePath = basePath;
   }

@@ -85,7 +85,7 @@ export async function getClientForApi<T extends Apis>(api: new (configuration: C
       'User-Agent': getUserAgent(),
     },
   } as ConfigurationParameters;
-  const basePath = process.env.METADATA_API_BASE_PATH;
+  const basePath = process.env.DATADOC_API_BASE_PATH;
   if (basePath) {
     logger.debug({ basePath }, 'DataDoc API base path configured');
     configParams.basePath = basePath;
