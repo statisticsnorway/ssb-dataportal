@@ -536,6 +536,7 @@ export const nn = {
   },
   versions: {
     name: 'Namn',
+    description: 'Skildring',
     invert: 'Inverter tabell',
     downloadStoredDirection: 'Nedlastinga gjeld alltid frå {sourceName} til {targetName}.',
     isNotValid: 'Versjonen er ikkje gyldig på dagens dato.',
