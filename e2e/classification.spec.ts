@@ -124,9 +124,8 @@ test.describe('Version picker on classification page', () => {
     const heading = page.getByRole('heading', { level: 2, name: futureVersion!.name });
     await expect(heading).toBeVisible();
     await expect(heading).toHaveText(futureVersion!.name);
-    const introduction = heading.locator('xpath=following-sibling::p[1]');
-    await expect(introduction).toBeVisible();
-    await expect(introduction).not.toHaveText(/^\s*$/);
+    await expect(page.getByRole('heading', { level: 2, name: localization.versions.description })).toBeVisible();
+    await expect(page.getByText(futureVersion!.introduction!, { exact: true })).toBeVisible();
   });
 });
 
