@@ -16,6 +16,7 @@ spec:
     outbound:
       rules:
         - application: metadata-api-gateway
+        - application: vardef
         - application: klass
       external:
         - host: auth.test.ssb.no
@@ -34,7 +35,9 @@ spec:
   env:
     - name: SITE_URL
       value: https://dataportal-dev.test.ssb.no
-    - name: METADATA_API_BASE_PATH
+    - name: VARDEF_API_BASE_PATH
+      value: http://vardef
+    - name: DATADOC_API_BASE_PATH
       value: http://metadata-api-gateway
     - name: VARDEF_USE_STATIC_DATA
       value: "false"
