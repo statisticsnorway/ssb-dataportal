@@ -217,6 +217,7 @@ jobs:
             const failedTests = [];
 
             const getOutcome = (test) => {
+              if (test.status) return test.status;
               if (test.outcome) return test.outcome;
               const statuses = (test.results ?? []).map((result) => result.status);
               if (statuses.includes('failed') || statuses.includes('timedOut') || statuses.includes('interrupted')) {
@@ -292,7 +293,7 @@ jobs:
                 comment.body?.includes(marker),
               );
 
-              if (counts.failed === 0) {
+              if (counts.failed === 0 && counts.flaky === 0) {
                 if (existingComment) {
                   await github.rest.issues.deleteComment({
                     owner: context.repo.owner,
