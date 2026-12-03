@@ -186,6 +186,7 @@ pnpm test:update-snapshots
 Install the Playwright Test for VSCode extension to run and debug tests directly from VS Code.
 
 Before running end-to-end tests locally for the first time, install the Playwright browsers. Run the same command again after updating Playwright, since each version requires specific browser builds. If a test fails to launch with Executable doesn't exist, run the command below.
+
 ```bash
 pnpm playwright install
 ```
