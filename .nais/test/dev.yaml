@@ -38,7 +38,7 @@ spec:
     - name: VARDEF_API_BASE_PATH
       value: http://vardef
     - name: DATADOC_API_BASE_PATH
-      value: http://metadata-api-gateway
+      value: http://datadoc-service
     - name: VARDEF_USE_STATIC_DATA
       value: "false"
     - name: VARDEF_USE_M2M_TOKEN
