@@ -237,3 +237,7 @@ a:not(.ds-button):active {
   font-weight: var(--font-weight-medium);
   color: var(--ssb-dark-color-6);
 }
+
+.ds-tag[data-color="magic"] {
+  --dsc-tag-border-color: var(--ds-color-magic-border-subtle);
+}
