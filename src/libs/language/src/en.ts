@@ -540,6 +540,7 @@ export const en = {
   },
   versions: {
     name: 'Name',
+    description: 'Description',
     invert: 'Invert table',
     downloadStoredDirection: 'The download always goes from {sourceName} to {targetName}.',
     isNotValid: "This version is not valid on today's date.",

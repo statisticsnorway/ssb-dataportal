@@ -536,6 +536,7 @@ export const nb = {
   },
   versions: {
     name: 'Navn',
+    description: 'Beskrivelse',
     invert: 'Inverter tabell',
     downloadStoredDirection: 'Nedlastingen gjelder alltid fra {sourceName} til {targetName}.',
     isNotValid: 'Versjonen er ikke gyldig på dagens dato.',
