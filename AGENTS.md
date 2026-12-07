@@ -1,6 +1,10 @@
 # AGENTS.md
 
-Next.js 16 (App Router, Turbopack) + React 19 + TypeScript frontend for Statistics Norway's metadata (variable definitions, classifications, datadoc). Strict mode with `noUncheckedIndexedAccess`; path alias `@/*` -> `src/*`.
+Next.js 16 (App Router, Turbopack) + React 19 + TypeScript frontend for Statistics Norway's metadata (variable definitions, classifications, datadoc). Path alias `@/*` -> `src/*`.
+
+## Shared TypeScript guidance
+
+For TypeScript work, read this repository's guidance first. Resolve Home from `METADATA_SYSTEM_HOME` when explicitly set; otherwise use the harness-selected existing Home, without inferring it from parent directories. Read Home's `AGENTS.md`, then its `docs/standards/typescript.md`. Use Home-relative paths for shared documents. For ADR work, use the [canonical ADR format](https://github.com/statisticsnorway/metadata-system/blob/main/docs/adr-format.md). If a Home clone is needed, use a harness-selected location; use `METADATA_REPOS_ROOT` for repository clone roots when applicable. If required guidance is unavailable, report it and activate a Home revision containing it before proceeding. Portal architecture, domain, security, and tooling details below remain local and authoritative.
 
 ## Commands
 
@@ -58,7 +62,7 @@ pnpm test:e2e:accessibility / :headed / :ui / :generate
 
 ## Conventions & gotchas
 
-- Biome is customized (linter `preset: none`): unused imports/`noExplicitAny`/`noConsole` are errors; `noUnusedVariables` error. Single quotes, semicolons, trailing commas, line width 120. Import organizing is enabled.
+- TypeScript lint and formatting use Biome; follow the repository configuration. `src/libs/data-access/**` is excluded from lint, format, pre-commit, and coverage — don't fight that.
 - pnpm only (devEngines 11.9.0). `pnpm-workspace.yaml` enforces `minimumReleaseAge: 10080` (7 days) on new deps and an `allowBuilds` whitelist — new dependencies with install scripts must be added there.
 - Pre-commit (biome format+lint) is installed via `uv tool install pre-commit`; it excludes snapshots and `src/libs/data-access/`.
 - CI runs: lint -> format -> dead-code -> `next typegen` + `tsc` -> prod build -> vitest coverage -> sharded playwright -> SonarQube. Verify all before pushing.
