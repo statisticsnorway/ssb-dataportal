@@ -21,11 +21,18 @@ jobs:
         with:
           team: dapla-metadata
 
-      - uses: nais/deploy/actions/deploy@e90640a98702d2554350fb35c4d5d242dd8e4346 # v2
+      - name: Set up NAIS CLI
+        uses: nais/setup@cc4e4226c3c8e819ded324ecd8608fd905347428 #v1.0.4
+        with:
+          team: dapla-metadata
+
+      - name: Deploy dev instance
         env:
-          CLUSTER: test
-          RESOURCE: .nais/test/dev.yaml
-          DEPLOY_SERVER: deploy.ssb.cloud.nais.io:443
-          VAR: git-ref=${{ github.ref_name }}
-          WORKLOAD_IMAGE: ${{ steps.docker-build-push.outputs.image }}
-          TELEMETRY: ${{ steps.docker-build-push.outputs.telemetry }}
+          GIT_REF_JSON: ${{ toJSON(github.ref_name) }}
+          IMAGE: ${{ steps.docker-build-push.outputs.image }}
+        run: |
+          nais apply .nais/test/dev.yaml \
+            --environment test \
+            --set "spec.image=$IMAGE" \
+            --append "spec.env={name: DEV_ENVIRONMENT_NAME, value: $GIT_REF_JSON}" \
+            --wait
