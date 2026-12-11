@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
       - name: Build and push
-        uses: nais/docker-build-push@588f76a6f45aeb1e75d5e8417ec6ef6d79b2b39f # v0
+        uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef # v1.0.1
         id: docker-build-push
         with:
           team: dapla-metadata
