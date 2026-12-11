@@ -35,4 +35,4 @@ jobs:
             --environment test \
             --set "spec.image=$IMAGE" \
             --append "spec.env={name: DEV_ENVIRONMENT_NAME, value: $GIT_REF_JSON}" \
-            --dry-run
+            --wait
