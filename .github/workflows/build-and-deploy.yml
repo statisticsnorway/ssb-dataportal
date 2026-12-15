@@ -48,8 +48,7 @@ jobs:
       actions: "read"
     runs-on: ubuntu-latest
     outputs:
-      image: ${{ steps.docker-build-push-test.outputs.image || steps.docker-build-push.outputs.image }}
-      telemetry: ${{ steps.docker-build-push.outputs.telemetry }}
+      image: ${{ steps.docker-build-push.outputs.image }}
       prod-config-changed: ${{ steps.prod-config-changed.outputs.changed != 'non-inputs' }}
       test-config-changed: ${{ steps.test-config-changed.outputs.changed != 'non-inputs' }}
       only-config-changed: ${{ steps.changed-files.outputs.changed == 'only-inputs'}}
@@ -76,18 +75,12 @@ jobs:
         with:
           files: .nais/prod/nais.yaml
 
-      - name: Build and push for test
+      - name: Build and push
         if: >-
-          inputs.cluster != 'prod' &&
-          (steps.changed-files.outputs.changed != 'only-inputs' || inputs.cluster == 'test')
+          steps.changed-files.outputs.changed != 'only-inputs' ||
+          inputs.cluster == 'test' ||
+          inputs.cluster == 'prod'
         uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef # v1.0.1
-        id: docker-build-push-test
-        with:
-          team: dapla-metadata
-
-      - name: Build and push for prod
-        if: inputs.cluster == 'prod'
-        uses: nais/docker-build-push@751a312f0803eb96a05a41fadf51be19b7be362c # v0
         id: docker-build-push
         with:
           team: dapla-metadata
@@ -132,15 +125,23 @@ jobs:
     if: github.event.inputs.cluster == 'prod' || inputs.cluster == 'prod' || (github.event_name == 'push' && needs.docker-build.outputs.prod-config-changed == 'true' && needs.docker-build.outputs.only-config-changed == 'true')
     steps:
       - name: Checkout
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
-      - uses: nais/deploy/actions/deploy@e90640a98702d2554350fb35c4d5d242dd8e4346 # v2
+      - name: Set up NAIS CLI
+        uses: nais/setup@cc4e4226c3c8e819ded324ecd8608fd905347428 # v1.0.4
+        with:
+          team: dapla-metadata
+
+      - name: Deploy to prod
+        shell: bash
         env:
-          CLUSTER: prod
-          RESOURCE: .nais/prod/nais.yaml
-          DEPLOY_SERVER: deploy.ssb.cloud.nais.io:443
-          WORKLOAD_IMAGE: ${{ needs.docker-build.outputs.image }}
-          TELEMETRY: ${{ needs.docker-build.outputs.telemetry }}
+          IMAGE: ${{ needs.docker-build.outputs.image }}
+        run: |
+          args=(.nais/prod/nais.yaml --environment prod --dry-run)
+          if [[ -n "$IMAGE" ]]; then
+            args+=(--set "spec.image=$IMAGE")
+          fi
+          nais apply "${args[@]}"
 
   changes:
     name: Detect changed areas
