@@ -137,7 +137,7 @@ jobs:
         env:
           IMAGE: ${{ needs.docker-build.outputs.image }}
         run: |
-          args=(.nais/prod/nais.yaml --environment prod --dry-run)
+          args=(.nais/prod/nais.yaml --environment prod --wait)
           if [[ -n "$IMAGE" ]]; then
             args+=(--set "spec.image=$IMAGE")
           fi
