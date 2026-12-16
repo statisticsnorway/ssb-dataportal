@@ -11,9 +11,6 @@ on:
       - ".github/workflows/alert-deploy.yml"
   workflow_dispatch:
 
-permissions:
-  id-token: write
-
 jobs:
   test-deploy:
     name: Deploy alerts to test
@@ -42,10 +39,12 @@ jobs:
       id-token: "write"
     steps:
       - name: Checkout code
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-      - name: Deploy to prod
-        uses: nais/deploy/actions/deploy@e90640a98702d2554350fb35c4d5d242dd8e4346 # v2
-        env:
-          CLUSTER: prod
-          RESOURCE: .nais/prod/alerts.yaml
-          DEPLOY_SERVER: deploy.ssb.cloud.nais.io:443
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Set up NAIS CLI
+        uses: nais/setup@cc4e4226c3c8e819ded324ecd8608fd905347428 # v1.0.4
+        with:
+          team: dapla-metadata
+
+      - name: Deploy alerts to prod
+        run: nais apply .nais/prod/alerts.yaml --environment prod
