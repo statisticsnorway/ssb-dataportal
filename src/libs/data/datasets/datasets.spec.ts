@@ -80,7 +80,13 @@ describe('datadoc data fetching', () => {
       process.env.DATADOC_USE_STATIC_DATA = 'false';
       process.env.SSB_DATAPORTAL_JWT_TOKEN = 'my-cool-token';
 
-      vi.spyOn(DataProductsApi.prototype, 'listDataProducts').mockResolvedValue(dataProducts as DataProductDTO[]);
+      vi.spyOn(DataProductsApi.prototype, 'listDataProducts').mockResolvedValue({
+        data_products: dataProducts as DataProductDTO[],
+        total_data_products: dataProducts.length,
+        page: 0,
+        page_size: 100,
+        has_next: false,
+      });
 
       const result = await listDataProducts();
 
