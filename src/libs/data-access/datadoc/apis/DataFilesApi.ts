@@ -17,7 +17,6 @@ import * as runtime from '../runtime';
 import type {
   CreateDaplaDataFile,
   CreateDataFileVariables,
-  DaplaDataFileDTO,
   DaplaDataFilePageResponse,
   Problem,
   StorageCategory,
@@ -27,8 +26,6 @@ import {
     CreateDaplaDataFileToJSON,
     CreateDataFileVariablesFromJSON,
     CreateDataFileVariablesToJSON,
-    DaplaDataFileDTOFromJSON,
-    DaplaDataFileDTOToJSON,
     DaplaDataFilePageResponseFromJSON,
     DaplaDataFilePageResponseToJSON,
     ProblemFromJSON,
@@ -39,10 +36,6 @@ import {
 
 export interface CreateOrUpdateDaplaDataFileRequest {
     createDaplaDataFile: CreateDaplaDataFile;
-}
-
-export interface GetDataFileByFilePathRequest {
-    filePath: string;
 }
 
 export interface ListDataFilesRequest {
@@ -59,7 +52,6 @@ export interface ListDataFilesRequest {
 }
 
 export interface RegisterDataFileVariablesRequest {
-    filePath: string;
     createDataFileVariables: CreateDataFileVariables;
 }
 
@@ -85,19 +77,6 @@ export interface DataFilesApiInterface {
 
     /**
      * 
-     * @param {string} filePath 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof DataFilesApiInterface
-     */
-    getDataFileByFilePathRaw(requestParameters: GetDataFileByFilePathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DaplaDataFileDTO>>;
-
-    /**
-     */
-    getDataFileByFilePath(requestParameters: GetDataFileByFilePathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DaplaDataFileDTO>;
-
-    /**
-     * 
      * @param {string} [datasetId] 
      * @param {StorageCategory} [storageCategory] 
      * @param {Array<string>} [variableIds] 
@@ -120,7 +99,6 @@ export interface DataFilesApiInterface {
 
     /**
      * 
-     * @param {string} filePath 
      * @param {CreateDataFileVariables} createDataFileVariables 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -181,49 +159,6 @@ export class DataFilesApi extends runtime.BaseAPI implements DataFilesApiInterfa
      */
     async createOrUpdateDaplaDataFile(requestParameters: CreateOrUpdateDaplaDataFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.createOrUpdateDaplaDataFileRaw(requestParameters, initOverrides);
-    }
-
-    /**
-     */
-    async getDataFileByFilePathRaw(requestParameters: GetDataFileByFilePathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DaplaDataFileDTO>> {
-        if (requestParameters['filePath'] == null) {
-            throw new runtime.RequiredError(
-                'filePath',
-                'Required parameter "filePath" was null or undefined when calling getDataFileByFilePath().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("keycloak-token", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-
-        let urlPath = `/data-files/{file-path}`;
-        urlPath = urlPath.replace(`{${"file-path"}}`, encodeURIComponent(String(requestParameters['filePath'])));
-
-        const response = await this.request({
-            path: urlPath,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => DaplaDataFileDTOFromJSON(jsonValue));
-    }
-
-    /**
-     */
-    async getDataFileByFilePath(requestParameters: GetDataFileByFilePathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DaplaDataFileDTO> {
-        const response = await this.getDataFileByFilePathRaw(requestParameters, initOverrides);
-        return await response.value();
     }
 
     /**
@@ -304,13 +239,6 @@ export class DataFilesApi extends runtime.BaseAPI implements DataFilesApiInterfa
     /**
      */
     async registerDataFileVariablesRaw(requestParameters: RegisterDataFileVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        if (requestParameters['filePath'] == null) {
-            throw new runtime.RequiredError(
-                'filePath',
-                'Required parameter "filePath" was null or undefined when calling registerDataFileVariables().'
-            );
-        }
-
         if (requestParameters['createDataFileVariables'] == null) {
             throw new runtime.RequiredError(
                 'createDataFileVariables',
@@ -333,8 +261,7 @@ export class DataFilesApi extends runtime.BaseAPI implements DataFilesApiInterfa
             }
         }
 
-        let urlPath = `/data-files/{file-path}/variables`;
-        urlPath = urlPath.replace(`{${"file-path"}}`, encodeURIComponent(String(requestParameters['filePath'])));
+        let urlPath = `/data-files//variables`;
 
         const response = await this.request({
             path: urlPath,

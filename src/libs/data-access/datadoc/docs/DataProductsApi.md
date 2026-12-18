@@ -81,7 +81,7 @@ example().catch(console.error);
 
 ## listDataProducts
 
-> Array&lt;DataProductDTO&gt; listDataProducts(productType)
+> DataProductPageResponse listDataProducts(productType, page, pageSize)
 
 
 
@@ -105,6 +105,10 @@ async function example() {
   const body = {
     // DataProductType (optional)
     productType: ...,
+    // number (optional)
+    page: 56,
+    // number (optional)
+    pageSize: 56,
   } satisfies ListDataProductsRequest;
 
   try {
@@ -125,10 +129,12 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **productType** | `DataProductType` |  | [Optional] [Defaults to `undefined`] [Enum: OTHER_DATA_PRODUCT, STATISTIC_PRODUCT] |
+| **page** | `number` |  | [Optional] [Defaults to `0`] |
+| **pageSize** | `number` |  | [Optional] [Defaults to `100`] |
 
 ### Return type
 
-[**Array&lt;DataProductDTO&gt;**](DataProductDTO.md)
+[**DataProductPageResponse**](DataProductPageResponse.md)
 
 ### Authorization
 

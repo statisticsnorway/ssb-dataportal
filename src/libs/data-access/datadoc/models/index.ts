@@ -6,6 +6,7 @@ export * from './CreateDataFileVariables';
 export * from './DaplaDataFileDTO';
 export * from './DaplaDataFilePageResponse';
 export * from './DataProductDTO';
+export * from './DataProductPageResponse';
 export * from './DataProductType';
 export * from './DatasetDTO';
 export * from './DatasetPageResponse';

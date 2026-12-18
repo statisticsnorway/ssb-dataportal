@@ -5,9 +5,8 @@ All URIs are relative to *http://localhost*
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**createOrUpdateDaplaDataFile**](DataFilesApi.md#createorupdatedapladatafile) | **POST** /data-files |  |
-| [**getDataFileByFilePath**](DataFilesApi.md#getdatafilebyfilepath) | **GET** /data-files/{file-path} |  |
 | [**listDataFiles**](DataFilesApi.md#listdatafiles) | **GET** /data-files |  |
-| [**registerDataFileVariables**](DataFilesApi.md#registerdatafilevariables) | **POST** /data-files/{file-path}/variables |  |
+| [**registerDataFileVariables**](DataFilesApi.md#registerdatafilevariables) | **POST** /data-files//variables |  |
 
 
 
@@ -79,76 +78,6 @@ example().catch(console.error);
 | **200** | The Dapla Data File already exists and was updated with the supplied data. |  -  |
 | **400** | Bad request. |  -  |
 | **409** | The supplied job is no longer the active task for the bucket. |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
-
-
-## getDataFileByFilePath
-
-> DaplaDataFileDTO getDataFileByFilePath(filePath)
-
-
-
-### Example
-
-```ts
-import {
-  Configuration,
-  DataFilesApi,
-} from '';
-import type { GetDataFileByFilePathRequest } from '';
-
-async function example() {
-  console.log("🚀 Testing  SDK...");
-  const config = new Configuration({ 
-    // Configure HTTP bearer authorization: keycloak-token
-    accessToken: "YOUR BEARER TOKEN",
-  });
-  const api = new DataFilesApi(config);
-
-  const body = {
-    // string
-    filePath: filePath_example,
-  } satisfies GetDataFileByFilePathRequest;
-
-  try {
-    const data = await api.getDataFileByFilePath(body);
-    console.log(data);
-  } catch (error) {
-    console.error(error);
-  }
-}
-
-// Run the test
-example().catch(console.error);
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **filePath** | `string` |  | [Defaults to `undefined`] |
-
-### Return type
-
-[**DaplaDataFileDTO**](DaplaDataFileDTO.md)
-
-### Authorization
-
-[keycloak-token](../README.md#keycloak-token)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`, `application/problem+json`
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | Get the Dapla Data File by its file path. |  -  |
-| **404** | Not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -245,13 +174,14 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | List Dapla Data Files. Timestamps are returned in UTC. Files with invalid date or path metadata are included with their file path and file name, but without optional metadata. Pagination counts include these files. |  -  |
+| **404** | Not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
 ## registerDataFileVariables
 
-> registerDataFileVariables(filePath, createDataFileVariables)
+> registerDataFileVariables(createDataFileVariables)
 
 
 
@@ -273,8 +203,6 @@ async function example() {
   const api = new DataFilesApi(config);
 
   const body = {
-    // string
-    filePath: filePath_example,
     // CreateDataFileVariables
     createDataFileVariables: {"variables":[{"name":"person_id","repetition_type":"REQUIRED","physical_type":"INT64"},{"name":"tags","repetition_type":"OPTIONAL","logical_type":{"type":"LIST"},"children":[{"name":"list","repetition_type":"REPEATED","children":[{"name":"element","repetition_type":"OPTIONAL","physical_type":"BYTE_ARRAY","logical_type":{"type":"STRING"}}]}]}]},
   } satisfies RegisterDataFileVariablesRequest;
@@ -296,7 +224,6 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **filePath** | `string` |  | [Defaults to `undefined`] |
 | **createDataFileVariables** | [CreateDataFileVariables](CreateDataFileVariables.md) |  | |
 
 ### Return type

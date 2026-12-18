@@ -41,7 +41,7 @@ const staticDatasetVariables: Record<string, DatasetVariableDTO[]> = Object.from
   ]),
 );
 const staticVariableDataFiles = datasetVariableDataFilesStatic as Record<string, Record<string, string[]>>;
-
+const DATADOC_PAGE_SIZE = 100;
 const ttlSeconds = Number(process.env.DATADOC_CACHE_TTL_SECONDS) || 3600;
 const dataDocFetchOptions = {
   cache: 'force-cache',
@@ -106,16 +106,33 @@ export async function listDataProducts(): Promise<DataProductDTO[]> {
     return staticDataProducts;
   }
   try {
-    logger.info('Getting from api');
     const api = await getClientForApi(DataProductsApi);
     const startTime = Date.now();
-    const rawData = await api.listDataProducts({}, dataDocFetchOptions);
-    const durationMs = Date.now() - startTime;
-    if (rawData.length > 0) {
-      logger.debug({ firstProduct: rawData[0] }, 'Fetched data products');
+    const allDataProducts: DataProductDTO[] = [];
+    const pageSize = DATADOC_PAGE_SIZE;
+    let page = 0;
+    let totalDataProducts = 0;
+    while (true) {
+      const response = await api.listDataProducts(
+        { page, pageSize },
+        dataDocFetchOptions,
+      );
+
+      allDataProducts.push(...response.data_products);
+      totalDataProducts = response.total_data_products;
+
+      if (!response.has_next) break;
+      page = response.page + 1;
     }
-    logger.info({ count: rawData.length, durationMs }, 'Fetched data products from API');
-    return rawData;
+    if (allDataProducts.length !== totalDataProducts) {
+      throw new Error(`Expected ${totalDataProducts} data products, but fetched ${allDataProducts.length}`);
+    }
+    const durationMs = Date.now() - startTime;
+    logger.info(
+      { count: allDataProducts.length, totalDataProducts, durationMs },
+      'Fetched data products from API',
+    );
+    return allDataProducts;
   } catch (error: unknown) {
     logAndThrowFetchError(logger, error);
   }
@@ -165,7 +182,7 @@ export async function listDatasetsByProductShortNameAndStorageCategory(
     const api = await getClientForApi(DatasetsApi);
     const startTime = Date.now();
     const allDatasets: DatasetDTO[] = [];
-    const pageSize = 100;
+    const pageSize = DATADOC_PAGE_SIZE;
     let page = 0;
     let totalDatasets = 0;
     while (true) {
@@ -244,7 +261,7 @@ export async function listDataFilesByDatasetIdAndStorageCategory(
     const api = await getClientForApi(DataFilesApi);
     const startTime = Date.now();
     const allDataFiles: DaplaDataFileDTO[] = [];
-    const pageSize = 100;
+    const pageSize = DATADOC_PAGE_SIZE;
     let page = 0;
     let totalDataFiles = 0;
     while (true) {
@@ -333,7 +350,7 @@ export async function listDatasetVariables(
     const api = await getClientForApi(DatasetsApi);
     const startTime = Date.now();
     const allVariables: DatasetVariableDTO[] = [];
-    const pageSize = 100;
+    const pageSize = DATADOC_PAGE_SIZE;
     let page = 0;
     let totalVariables = 0;
 

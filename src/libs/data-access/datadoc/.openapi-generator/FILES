@@ -11,6 +11,7 @@ docs/DaplaDataFileDTO.md
 docs/DaplaDataFilePageResponse.md
 docs/DataFilesApi.md
 docs/DataProductDTO.md
+docs/DataProductPageResponse.md
 docs/DataProductType.md
 docs/DataProductsApi.md
 docs/DatasetDTO.md
@@ -46,6 +47,7 @@ models/CreateDataFileVariables.ts
 models/DaplaDataFileDTO.ts
 models/DaplaDataFilePageResponse.ts
 models/DataProductDTO.ts
+models/DataProductPageResponse.ts
 models/DataProductType.ts
 models/DatasetDTO.ts
 models/DatasetPageResponse.ts

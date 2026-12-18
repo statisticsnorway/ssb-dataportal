@@ -16,12 +16,15 @@
 import * as runtime from '../runtime';
 import type {
   DataProductDTO,
+  DataProductPageResponse,
   DataProductType,
   Problem,
 } from '../models/index';
 import {
     DataProductDTOFromJSON,
     DataProductDTOToJSON,
+    DataProductPageResponseFromJSON,
+    DataProductPageResponseToJSON,
     DataProductTypeFromJSON,
     DataProductTypeToJSON,
     ProblemFromJSON,
@@ -34,6 +37,8 @@ export interface GetDataProductByShortNameRequest {
 
 export interface ListDataProductsRequest {
     productType?: DataProductType | null;
+    page?: number;
+    pageSize?: number;
 }
 
 /**
@@ -59,15 +64,17 @@ export interface DataProductsApiInterface {
     /**
      * 
      * @param {DataProductType} [productType] 
+     * @param {number} [page] 
+     * @param {number} [pageSize] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DataProductsApiInterface
      */
-    listDataProductsRaw(requestParameters: ListDataProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DataProductDTO>>>;
+    listDataProductsRaw(requestParameters: ListDataProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataProductPageResponse>>;
 
     /**
      */
-    listDataProducts(requestParameters: ListDataProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DataProductDTO>>;
+    listDataProducts(requestParameters: ListDataProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataProductPageResponse>;
 
 }
 
@@ -121,11 +128,19 @@ export class DataProductsApi extends runtime.BaseAPI implements DataProductsApiI
 
     /**
      */
-    async listDataProductsRaw(requestParameters: ListDataProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DataProductDTO>>> {
+    async listDataProductsRaw(requestParameters: ListDataProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataProductPageResponse>> {
         const queryParameters: any = {};
 
         if (requestParameters['productType'] != null) {
             queryParameters['productType'] = requestParameters['productType'];
+        }
+
+        if (requestParameters['page'] != null) {
+            queryParameters['page'] = requestParameters['page'];
+        }
+
+        if (requestParameters['pageSize'] != null) {
+            queryParameters['page-size'] = requestParameters['pageSize'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -148,12 +163,12 @@ export class DataProductsApi extends runtime.BaseAPI implements DataProductsApiI
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(DataProductDTOFromJSON));
+        return new runtime.JSONApiResponse(response, (jsonValue) => DataProductPageResponseFromJSON(jsonValue));
     }
 
     /**
      */
-    async listDataProducts(requestParameters: ListDataProductsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DataProductDTO>> {
+    async listDataProducts(requestParameters: ListDataProductsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataProductPageResponse> {
         const response = await this.listDataProductsRaw(requestParameters, initOverrides);
         return await response.value();
     }
