@@ -110,9 +110,24 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/DaplaDataFilePageResponse"
+              example: null
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/DaplaDataFilePageResponse"
+              example: null
+        "404":
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: https://opensource.zalando.com/restful-api-guidelines/models/problem-1.0.1.yaml#/Problem
+              examples:
+                Not found:
+                  value:
+                    type: about:blank
+                    status: 404
+                    detail: Not found
+                    parameters: {}
     post:
       tags:
         - Data Files
@@ -175,61 +190,11 @@ paths:
                       The active job is 01JD9ZR7.
       security:
         - metamapper-datadoc-m2m: []
-  /data-files/{file-path}:
-    get:
-      tags:
-        - Data Files
-      operationId: getDataFileByFilePath
-      parameters:
-        - name: file-path
-          in: path
-          required: true
-          schema:
-            type: string
-          content:
-            application/json:
-              examples:
-                example:
-                  value: gs://ssb-staging-dapla-felles-data-delt/datadoc/utdata/person-data_p2021_p2022_v2.parquet
-      responses:
-        "200":
-          description: Get the Dapla Data File by its file path.
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/DaplaDataFileDTO"
-            application/problem+json:
-              schema:
-                $ref: "#/components/schemas/DaplaDataFileDTO"
-        "404":
-          description: Not found
-          content:
-            application/problem+json:
-              schema:
-                $ref: https://opensource.zalando.com/restful-api-guidelines/models/problem-1.0.1.yaml#/Problem
-              examples:
-                Not found:
-                  value:
-                    type: about:blank
-                    status: 404
-                    detail: Not found
-                    parameters: {}
-  /data-files/{file-path}/variables:
+  /data-files//variables:
     post:
       tags:
         - Data Files
       operationId: registerDataFileVariables
-      parameters:
-        - name: file-path
-          in: path
-          required: true
-          schema:
-            type: string
-          content:
-            application/json:
-              examples:
-                example:
-                  value: gs://ssb-staging-dapla-felles-data-delt/datadoc/utdata/person-data_p2021_p2022_v2.parquet
       requestBody:
         content:
           application/json:
@@ -313,20 +278,30 @@ paths:
             nullable: true
             allOf:
               - $ref: "#/components/schemas/DataProductType"
+        - name: page
+          in: query
+          explode: false
+          schema:
+            type: integer
+            format: int32
+            default: 0
+        - name: page-size
+          in: query
+          explode: false
+          schema:
+            type: integer
+            format: int32
+            default: 100
       responses:
         "200":
           description: List Data Products.
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/DataProductDTO"
+                $ref: "#/components/schemas/DataProductPageResponse"
             application/problem+json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/DataProductDTO"
+                $ref: "#/components/schemas/DataProductPageResponse"
   /data-products/{short-name}:
     get:
       tags:
@@ -972,6 +947,30 @@ components:
         contains_valid_datasets:
           type: boolean
       description: Data Product
+    DataProductPageResponse:
+      required:
+        - data_products
+        - has_next
+        - page
+        - page_size
+        - total_data_products
+      type: object
+      properties:
+        data_products:
+          type: array
+          items:
+            $ref: "#/components/schemas/DataProductDTO"
+        total_data_products:
+          type: integer
+          format: int64
+        page:
+          type: integer
+          format: int32
+        page_size:
+          type: integer
+          format: int32
+        has_next:
+          type: boolean
     DataProductType:
       type: string
       description: The type of data product.
