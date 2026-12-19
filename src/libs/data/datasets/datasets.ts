@@ -113,10 +113,7 @@ export async function listDataProducts(): Promise<DataProductDTO[]> {
     let page = 0;
     let totalDataProducts = 0;
     while (true) {
-      const response = await api.listDataProducts(
-        { page, pageSize },
-        dataDocFetchOptions,
-      );
+      const response = await api.listDataProducts({ page, pageSize }, dataDocFetchOptions);
 
       allDataProducts.push(...response.data_products);
       totalDataProducts = response.total_data_products;
@@ -128,10 +125,7 @@ export async function listDataProducts(): Promise<DataProductDTO[]> {
       throw new Error(`Expected ${totalDataProducts} data products, but fetched ${allDataProducts.length}`);
     }
     const durationMs = Date.now() - startTime;
-    logger.info(
-      { count: allDataProducts.length, totalDataProducts, durationMs },
-      'Fetched data products from API',
-    );
+    logger.info({ count: allDataProducts.length, totalDataProducts, durationMs }, 'Fetched data products from API');
     return allDataProducts;
   } catch (error: unknown) {
     logAndThrowFetchError(logger, error);
