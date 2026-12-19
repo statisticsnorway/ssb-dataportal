@@ -15,7 +15,7 @@ spec:
   accessPolicy:
     outbound:
       rules:
-        - application: metadata-api-gateway
+        - application: datadoc-service
         - application: vardef
         - application: klass
       external:
