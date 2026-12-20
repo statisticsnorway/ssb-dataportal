@@ -14,6 +14,7 @@ export * from './DatasetState';
 export * from './DatasetVariableDTO';
 export * from './DatasetVariablePageResponse';
 export * from './FileType';
+export * from './ListDataFiles200Response';
 export * from './LogicalType';
 export * from './LogicalTypeKind';
 export * from './NamingViolation';

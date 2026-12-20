@@ -84,7 +84,7 @@ example().catch(console.error);
 
 ## listDataFiles
 
-> DaplaDataFilePageResponse listDataFiles(datasetId, storageCategory, variableIds, variableShortName, containsDataFrom, containsDataUntil, storageLocationName, hasVariables, page, pageSize)
+> ListDataFiles200Response listDataFiles(datasetId, storageCategory, variableIds, variableShortName, containsDataFrom, containsDataUntil, storageLocationName, hasVariables, page, pageSize)
 
 
 
@@ -158,7 +158,7 @@ example().catch(console.error);
 
 ### Return type
 
-[**DaplaDataFilePageResponse**](DaplaDataFilePageResponse.md)
+[**ListDataFiles200Response**](ListDataFiles200Response.md)
 
 ### Authorization
 

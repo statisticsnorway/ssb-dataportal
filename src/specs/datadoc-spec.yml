@@ -109,11 +109,15 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/DaplaDataFilePageResponse"
+                oneOf:
+                  - $ref: "#/components/schemas/DaplaDataFilePageResponse"
+                  - $ref: "#/components/schemas/DaplaDataFileDTO"
               example: null
             application/problem+json:
               schema:
-                $ref: "#/components/schemas/DaplaDataFilePageResponse"
+                oneOf:
+                  - $ref: "#/components/schemas/DaplaDataFilePageResponse"
+                  - $ref: "#/components/schemas/DaplaDataFileDTO"
               example: null
         "404":
           description: Not found
@@ -271,13 +275,25 @@ paths:
         - Data Products
       operationId: listDataProducts
       parameters:
-        - name: productType
+        - name: product-type
           in: query
           explode: false
           schema:
             nullable: true
             allOf:
               - $ref: "#/components/schemas/DataProductType"
+        - name: contains-shared-datasets
+          in: query
+          explode: false
+          schema:
+            type: boolean
+            nullable: true
+        - name: contains-valid-datasets
+          in: query
+          explode: false
+          schema:
+            type: boolean
+            nullable: true
         - name: page
           in: query
           explode: false
@@ -313,6 +329,18 @@ paths:
           required: true
           schema:
             type: string
+        - name: contains-shared-datasets
+          in: query
+          explode: false
+          schema:
+            type: boolean
+            nullable: true
+        - name: contains-valid-datasets
+          in: query
+          explode: false
+          schema:
+            type: boolean
+            nullable: true
       responses:
         "200":
           description: Get the Data Product by its short name.
@@ -923,8 +951,6 @@ components:
         has_next:
           type: boolean
     DataProductDTO:
-      required:
-        - contains_valid_datasets
       type: object
       properties:
         product_type:
@@ -944,8 +970,6 @@ components:
           description: The subject area this product is categorized within. Defined
             by codes in Level 2 of https://www.ssb.no/klass/klassifikasjoner/618
           nullable: true
-        contains_valid_datasets:
-          type: boolean
       description: Data Product
     DataProductPageResponse:
       required:

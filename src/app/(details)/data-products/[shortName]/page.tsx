@@ -14,7 +14,7 @@ import DataProductDetail from './dataProductDetail';
 
 const getPageData = cache(async (shortName: string, isAuthenticated: boolean) => {
   const [dataProduct, datasetsShared, datasetsProduct] = await Promise.all([
-    getDataProductByShortName(shortName),
+    getDataProductByShortName(shortName, isAuthenticated),
     listDatasetsByProductShortNameAndStorageCategory(shortName, StorageCategory.SHARED),
     isAuthenticated
       ? listDatasetsByProductShortNameAndStorageCategory(shortName, StorageCategory.PRODUCT)

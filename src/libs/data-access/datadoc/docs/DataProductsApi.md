@@ -11,7 +11,7 @@ All URIs are relative to *http://localhost*
 
 ## getDataProductByShortName
 
-> DataProductDTO getDataProductByShortName(shortName)
+> DataProductDTO getDataProductByShortName(shortName, containsSharedDatasets, containsValidDatasets)
 
 
 
@@ -35,6 +35,10 @@ async function example() {
   const body = {
     // string
     shortName: shortName_example,
+    // boolean (optional)
+    containsSharedDatasets: true,
+    // boolean (optional)
+    containsValidDatasets: true,
   } satisfies GetDataProductByShortNameRequest;
 
   try {
@@ -55,6 +59,8 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **shortName** | `string` |  | [Defaults to `undefined`] |
+| **containsSharedDatasets** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **containsValidDatasets** | `boolean` |  | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -81,7 +87,7 @@ example().catch(console.error);
 
 ## listDataProducts
 
-> DataProductPageResponse listDataProducts(productType, page, pageSize)
+> DataProductPageResponse listDataProducts(productType, containsSharedDatasets, containsValidDatasets, page, pageSize)
 
 
 
@@ -105,6 +111,10 @@ async function example() {
   const body = {
     // DataProductType (optional)
     productType: ...,
+    // boolean (optional)
+    containsSharedDatasets: true,
+    // boolean (optional)
+    containsValidDatasets: true,
     // number (optional)
     page: 56,
     // number (optional)
@@ -129,6 +139,8 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **productType** | `DataProductType` |  | [Optional] [Defaults to `undefined`] [Enum: OTHER_DATA_PRODUCT, STATISTIC_PRODUCT] |
+| **containsSharedDatasets** | `boolean` |  | [Optional] [Defaults to `undefined`] |
+| **containsValidDatasets** | `boolean` |  | [Optional] [Defaults to `undefined`] |
 | **page** | `number` |  | [Optional] [Defaults to `0`] |
 | **pageSize** | `number` |  | [Optional] [Defaults to `100`] |
 

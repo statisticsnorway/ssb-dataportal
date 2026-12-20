@@ -1,7 +1,6 @@
 'use client';
 
 import { Alert, Heading } from '@digdir/designsystemet-react';
-import { notFound } from 'next/navigation';
 import { parseAsArrayOf, parseAsString, useQueryStates } from 'nuqs';
 import { useMemo, useState } from 'react';
 import { tabsData } from '@/app/(services)/tabs';
@@ -40,10 +39,6 @@ type DatasetSortOption = (typeof sortOptionsAuthenticated)[number];
  */
 export default function DataProductDetail(props: Readonly<DataProductDetailContentProps>) {
   const { isAuthenticated } = useAuthContext();
-
-  if (!isAuthenticated && props.dataProduct.contains_valid_datasets === false) {
-    notFound();
-  }
 
   return <DataProductDetailContent {...props} isAuthenticated={isAuthenticated} />;
 }

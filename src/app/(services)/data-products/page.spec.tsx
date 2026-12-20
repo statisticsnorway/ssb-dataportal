@@ -69,9 +69,7 @@ describe('DataProductsPage', () => {
   });
 
   it('passes data products and subject fields to the service page', async () => {
-    vi.mocked(listDataProducts).mockResolvedValue([
-      { product_short_name: 'arbstatus', contains_valid_datasets: false },
-    ]);
+    vi.mocked(listDataProducts).mockResolvedValue([{ product_short_name: 'arbstatus' }]);
     vi.mocked(fetchSubjectFieldFilterValues).mockResolvedValue([
       {
         code: 'al',

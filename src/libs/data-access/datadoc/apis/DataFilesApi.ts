@@ -17,7 +17,7 @@ import * as runtime from '../runtime';
 import type {
   CreateDaplaDataFile,
   CreateDataFileVariables,
-  DaplaDataFilePageResponse,
+  ListDataFiles200Response,
   Problem,
   StorageCategory,
 } from '../models/index';
@@ -26,8 +26,8 @@ import {
     CreateDaplaDataFileToJSON,
     CreateDataFileVariablesFromJSON,
     CreateDataFileVariablesToJSON,
-    DaplaDataFilePageResponseFromJSON,
-    DaplaDataFilePageResponseToJSON,
+    ListDataFiles200ResponseFromJSON,
+    ListDataFiles200ResponseToJSON,
     ProblemFromJSON,
     ProblemToJSON,
     StorageCategoryFromJSON,
@@ -91,11 +91,11 @@ export interface DataFilesApiInterface {
      * @throws {RequiredError}
      * @memberof DataFilesApiInterface
      */
-    listDataFilesRaw(requestParameters: ListDataFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DaplaDataFilePageResponse>>;
+    listDataFilesRaw(requestParameters: ListDataFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListDataFiles200Response>>;
 
     /**
      */
-    listDataFiles(requestParameters: ListDataFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DaplaDataFilePageResponse>;
+    listDataFiles(requestParameters: ListDataFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListDataFiles200Response>;
 
     /**
      * 
@@ -163,7 +163,7 @@ export class DataFilesApi extends runtime.BaseAPI implements DataFilesApiInterfa
 
     /**
      */
-    async listDataFilesRaw(requestParameters: ListDataFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DaplaDataFilePageResponse>> {
+    async listDataFilesRaw(requestParameters: ListDataFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListDataFiles200Response>> {
         const queryParameters: any = {};
 
         if (requestParameters['datasetId'] != null) {
@@ -226,12 +226,12 @@ export class DataFilesApi extends runtime.BaseAPI implements DataFilesApiInterfa
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => DaplaDataFilePageResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListDataFiles200ResponseFromJSON(jsonValue));
     }
 
     /**
      */
-    async listDataFiles(requestParameters: ListDataFilesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DaplaDataFilePageResponse> {
+    async listDataFiles(requestParameters: ListDataFilesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListDataFiles200Response> {
         const response = await this.listDataFilesRaw(requestParameters, initOverrides);
         return await response.value();
     }
