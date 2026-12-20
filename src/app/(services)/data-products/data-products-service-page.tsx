@@ -3,7 +3,6 @@
 import { Details } from '@digdir/designsystemet-react';
 import { parseAsArrayOf, parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs';
 import { Suspense, useMemo } from 'react';
-import { useAuthContext } from '@/app/authContext';
 import { CheckboxFilter, FiltersPanel } from '@/components/filters';
 import { FilterTagsSection } from '@/components/filters/filter-tags-section';
 import { TextFilter } from '@/components/filters/text-filter';
@@ -83,7 +82,6 @@ export const DataProductsServicePage = ({
   subjectFields = EMPTY_SUBJECT_FIELDS,
   statisticProductFilterHelp,
 }: DataProductsServicePageProps) => {
-  const { isAuthenticated } = useAuthContext();
   const [{ productTypes, subjects, q: textFilterValue, sort }, setQueryState] = useQueryStates({
     q: parseAsString.withDefault(''),
     sort: parseAsStringLiteral(['titleAsc', 'titleDesc']).withDefault('titleAsc'),
@@ -99,22 +97,17 @@ export const DataProductsServicePage = ({
     [productTypes, subjects],
   );
 
-  const visibleDataProducts = useMemo(
-    () => dataProducts.filter((dataProduct) => isAuthenticated || dataProduct.contains_valid_datasets !== false),
-    [dataProducts, isAuthenticated],
-  );
-
   const textFilteredDataProducts = useMemo(() => {
     const query = textFilterValue.trim().toLocaleLowerCase('nb');
 
-    if (!query) return visibleDataProducts;
+    if (!query) return dataProducts;
 
-    return visibleDataProducts.filter(
+    return dataProducts.filter(
       (dataProduct) =>
         dataProduct.product_short_name?.toLocaleLowerCase('nb').includes(query) ||
         dataProduct.title?.toLocaleLowerCase('nb').includes(query),
     );
-  }, [visibleDataProducts, textFilterValue]);
+  }, [dataProducts, textFilterValue]);
 
   const productTypeFilters = useMemo<FilterItem[]>(() => {
     const counts = countByProductType(textFilteredDataProducts);
@@ -242,7 +235,7 @@ export const DataProductsServicePage = ({
 
   return (
     <DataProductsProvider
-      dataProducts={visibleDataProducts}
+      dataProducts={dataProducts}
       subjectFields={subjectFields}
       subjectFieldFilters={subjectFieldFilters}
       selectedSubjectCodes={subjects}

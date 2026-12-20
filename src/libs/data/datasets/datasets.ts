@@ -93,17 +93,39 @@ export async function getClientForApi<T extends Apis>(api: new (configuration: C
   return new api(new Configuration(configParams));
 }
 
+function dataProductFilters(isAuthenticated: boolean) {
+  return isAuthenticated
+    ? {}
+    : {
+        containsValidDatasets: true,
+        containsSharedDatasets: true,
+      };
+}
+
 /**
  * Fetches a list of data products.
  *
  * @returns A promise that resolves to an array of DataProductDTO objects representing the fetched data products.
  */
-export async function listDataProducts(): Promise<DataProductDTO[]> {
+export async function listDataProducts(isAuthenticated: boolean): Promise<DataProductDTO[]> {
   const logger = createLogger('data-products');
   logger.info('List Data Products');
   if (process.env.DATADOC_USE_STATIC_DATA === 'true') {
     logger.warn({ fn: 'listDataProducts' }, 'Using static mock data for data products');
-    return staticDataProducts;
+    if (isAuthenticated) return staticDataProducts;
+
+    const publicProductShortNames = new Set(
+      staticDatasets
+        .filter((dataset) => dataset.storage_category === StorageCategory.SHARED)
+        .map((dataset) => dataset.product_short_name),
+    );
+    return staticDataProducts.filter(
+      (dataProduct, index) =>
+        dataProductsStatic[index]?.contains_valid_datasets === true &&
+        dataProduct.product_short_name !== undefined &&
+        dataProduct.product_short_name !== null &&
+        publicProductShortNames.has(dataProduct.product_short_name),
+    );
   }
   try {
     const api = await getClientForApi(DataProductsApi);
@@ -113,7 +135,10 @@ export async function listDataProducts(): Promise<DataProductDTO[]> {
     let page = 0;
     let totalDataProducts = 0;
     while (true) {
-      const response = await api.listDataProducts({ page, pageSize }, dataDocFetchOptions);
+      const response = await api.listDataProducts(
+        { ...dataProductFilters(isAuthenticated), page, pageSize },
+        dataDocFetchOptions,
+      );
 
       allDataProducts.push(...response.data_products);
       totalDataProducts = response.total_data_products;
@@ -137,17 +162,27 @@ export async function listDataProducts(): Promise<DataProductDTO[]> {
  * @param shortName The short name of the data product to fetch.
  * @returns A promise that resolves to a DataProductDTO object representing the fetched data product.
  */
-export async function getDataProductByShortName(shortName: string): Promise<DataProductDTO> {
+export async function getDataProductByShortName(shortName: string, isAuthenticated: boolean): Promise<DataProductDTO> {
   const logger = createLogger('data-products');
   if (process.env.DATADOC_USE_STATIC_DATA === 'true') {
     logger.warn({ fn: 'getDataProductByShortName' }, 'Using static mock data for data products');
-    const dataProduct = staticDataProducts.find((d) => d.product_short_name === shortName);
+    const dataProductIndex = staticDataProducts.findIndex(
+      (dataProduct) => dataProduct.product_short_name === shortName,
+    );
+    const dataProduct = staticDataProducts[dataProductIndex];
+    const containsSharedDatasets = staticDatasets.some(
+      (dataset) => dataset.product_short_name === shortName && dataset.storage_category === StorageCategory.SHARED,
+    );
+    const containsValidDatasets = dataProductsStatic[dataProductIndex]?.contains_valid_datasets === true;
+    if (!isAuthenticated && (!containsSharedDatasets || !containsValidDatasets)) {
+      throw new ResponseError(new Response(null, { status: 404 }), 'Not found');
+    }
     if (!dataProduct) throw new ResponseError(new Response(null, { status: 404 }), 'Not found');
     return dataProduct;
   }
   try {
     const api = await getClientForApi(DataProductsApi);
-    const dto = await api.getDataProductByShortName({ shortName });
+    const dto = await api.getDataProductByShortName({ shortName, ...dataProductFilters(isAuthenticated) });
     logger.info({ shortName }, 'Fetched data product');
     return dto;
   } catch (error: unknown) {
@@ -263,6 +298,12 @@ export async function listDataFilesByDatasetIdAndStorageCategory(
         { datasetId, storageCategory, variableIds, page, pageSize },
         dataDocFetchOptions,
       );
+
+      if (!('data_files' in response)) {
+        allDataFiles.push(response);
+        totalDataFiles = allDataFiles.length;
+        break;
+      }
 
       allDataFiles.push(...response.data_files);
       totalDataFiles = response.total_data_files;

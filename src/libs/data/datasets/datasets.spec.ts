@@ -76,11 +76,27 @@ describe('datadoc data fetching', () => {
   });
 
   describe('listDataProducts', () => {
+    it('static data only returns valid products with shared datasets for unauthenticated users', async () => {
+      vi.stubEnv('DATADOC_USE_STATIC_DATA', 'true');
+
+      const result = await listDataProducts(false);
+
+      expect(result.map((dataProduct) => dataProduct.product_short_name)).toEqual(['arbstatus', 'arblonn']);
+      vi.unstubAllEnvs();
+    });
+
+    it('static data returns all products for authenticated users', async () => {
+      vi.stubEnv('DATADOC_USE_STATIC_DATA', 'true');
+
+      await expect(listDataProducts(true)).resolves.toHaveLength(dataProducts.length);
+      vi.unstubAllEnvs();
+    });
+
     it('mock api call happy path', async () => {
       process.env.DATADOC_USE_STATIC_DATA = 'false';
       process.env.SSB_DATAPORTAL_JWT_TOKEN = 'my-cool-token';
 
-      vi.spyOn(DataProductsApi.prototype, 'listDataProducts').mockResolvedValue({
+      const listDataProductsSpy = vi.spyOn(DataProductsApi.prototype, 'listDataProducts').mockResolvedValue({
         data_products: dataProducts as DataProductDTO[],
         total_data_products: dataProducts.length,
         page: 0,
@@ -88,9 +104,34 @@ describe('datadoc data fetching', () => {
         has_next: false,
       });
 
-      const result = await listDataProducts();
+      const result = await listDataProducts(true);
 
       expect(result).toContainEqual((dataProducts as DataProductDTO[])[0]);
+      expect(listDataProductsSpy).toHaveBeenCalledWith({ page: 0, pageSize: 100 }, expect.anything());
+    });
+
+    it('sets dataset filters for unauthenticated api calls', async () => {
+      process.env.DATADOC_USE_STATIC_DATA = 'false';
+      process.env.SSB_DATAPORTAL_JWT_TOKEN = 'my-cool-token';
+      const listDataProductsSpy = vi.spyOn(DataProductsApi.prototype, 'listDataProducts').mockResolvedValue({
+        data_products: [],
+        total_data_products: 0,
+        page: 0,
+        page_size: 100,
+        has_next: false,
+      });
+
+      await listDataProducts(false);
+
+      expect(listDataProductsSpy).toHaveBeenCalledWith(
+        {
+          containsSharedDatasets: true,
+          containsValidDatasets: true,
+          page: 0,
+          pageSize: 100,
+        },
+        expect.anything(),
+      );
     });
   });
 
@@ -102,28 +143,65 @@ describe('datadoc data fetching', () => {
 
     it('static data', async () => {
       vi.stubEnv('DATADOC_USE_STATIC_DATA', 'true');
-      await expect(getDataProductByShortName(shortName)).resolves.toEqual(testProduct);
+      await expect(getDataProductByShortName(shortName, true)).resolves.toEqual(testProduct);
       vi.unstubAllEnvs();
     });
 
     it('static data - not found', async () => {
       vi.stubEnv('DATADOC_USE_STATIC_DATA', 'true');
-      await expect(getDataProductByShortName('non-existent-product')).rejects.toMatchObject({ message: 'Not found' });
+      await expect(getDataProductByShortName('non-existent-product', true)).rejects.toMatchObject({
+        message: 'Not found',
+      });
+      vi.unstubAllEnvs();
+    });
+
+    it('static data hides products without shared datasets from unauthenticated users', async () => {
+      vi.stubEnv('DATADOC_USE_STATIC_DATA', 'true');
+
+      await expect(getDataProductByShortName('ameld', false)).rejects.toMatchObject({ message: 'Not found' });
+      vi.unstubAllEnvs();
+    });
+
+    it('static data returns valid products with shared datasets to unauthenticated users', async () => {
+      vi.stubEnv('DATADOC_USE_STATIC_DATA', 'true');
+
+      await expect(getDataProductByShortName(shortName, false)).resolves.toEqual(testProduct);
       vi.unstubAllEnvs();
     });
 
     it('no token available', async () => {
       process.env.DATADOC_USE_STATIC_DATA = 'false';
       vi.mocked(getEncodedJwt).mockResolvedValue(undefined);
-      await expect(getDataProductByShortName(shortName)).rejects.toEqual(new Error('Could not retrieve access token!'));
+      await expect(getDataProductByShortName(shortName, true)).rejects.toEqual(
+        new Error('Could not retrieve access token!'),
+      );
     });
 
     it('mock api call happy path', async () => {
       process.env.DATADOC_USE_STATIC_DATA = 'false';
       process.env.SSB_DATAPORTAL_JWT_TOKEN = 'my-cool-token';
-      vi.spyOn(DataProductsApi.prototype, 'getDataProductByShortName').mockResolvedValue(testProduct);
-      const result = await getDataProductByShortName(shortName);
+      const getDataProductSpy = vi
+        .spyOn(DataProductsApi.prototype, 'getDataProductByShortName')
+        .mockResolvedValue(testProduct);
+      const result = await getDataProductByShortName(shortName, true);
       expect(result).toEqual(testProduct);
+      expect(getDataProductSpy).toHaveBeenCalledWith({ shortName });
+    });
+
+    it('sets dataset filters for unauthenticated api calls', async () => {
+      process.env.DATADOC_USE_STATIC_DATA = 'false';
+      process.env.SSB_DATAPORTAL_JWT_TOKEN = 'my-cool-token';
+      const getDataProductSpy = vi
+        .spyOn(DataProductsApi.prototype, 'getDataProductByShortName')
+        .mockResolvedValue(testProduct);
+
+      await getDataProductByShortName(shortName, false);
+
+      expect(getDataProductSpy).toHaveBeenCalledWith({
+        shortName,
+        containsSharedDatasets: true,
+        containsValidDatasets: true,
+      });
     });
   });
 
@@ -247,6 +325,18 @@ describe('datadoc data fetching', () => {
         },
         expect.anything(),
       );
+    });
+
+    it('handles a single data file response', async () => {
+      process.env.DATADOC_USE_STATIC_DATA = 'false';
+      process.env.SSB_DATAPORTAL_JWT_TOKEN = 'my-cool-token';
+      const dataFile = {
+        file_path: 'gs://bucket/path/file.parquet',
+        file_name: 'file.parquet',
+      } as DaplaDataFileDTO;
+      vi.spyOn(DataFilesApi.prototype, 'listDataFiles').mockResolvedValue(dataFile);
+
+      await expect(listDataFilesByDatasetIdAndStorageCategory('dataset-id')).resolves.toEqual([dataFile]);
     });
 
     it('static data returns empty array when no file exists', async () => {

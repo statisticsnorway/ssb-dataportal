@@ -8,15 +8,6 @@ import { KlassCode } from '@/types/klass-codes';
 import { DataProductsServicePage } from './data-products-service-page';
 
 vi.mock('server-only', () => ({}));
-vi.mock('@/app/authContext', () => ({
-  useAuthContext: () => ({
-    isAuthenticated: true,
-    login: vi.fn(),
-    logout: vi.fn(),
-    user: null,
-  }),
-}));
-
 vi.mock('@/components/search-page-wrapper/search-page', () => {
   const SearchPage = ({
     header,
@@ -48,14 +39,12 @@ const dataProducts: DataProductDTO[] = [
     product_short_name: 'arbstatus',
     title: 'Tilknytning til arbeid, utdanning og velferdsordninger',
     subject_code: 'al05',
-    contains_valid_datasets: false,
   },
   {
     product_type: DataProductType.OTHER_DATA_PRODUCT,
     product_short_name: 'ameld',
     title: 'Ameldingen',
     subject_code: 'bf',
-    contains_valid_datasets: false,
   },
 ];
 
@@ -120,7 +109,6 @@ describe('DataProductsServicePage', () => {
         {
           product_type: DataProductType.OTHER_DATA_PRODUCT,
           product_short_name: 'kortnavn',
-          contains_valid_datasets: false,
         },
       ],
     });
@@ -163,7 +151,6 @@ describe('DataProductsServicePage', () => {
         {
           product_type: DataProductType.OTHER_DATA_PRODUCT,
           product_short_name: 'produkt-uten-tittel',
-          contains_valid_datasets: false,
         },
       ],
     });
@@ -280,7 +267,6 @@ describe('DataProductsServicePage', () => {
           product_short_name: 'health-product',
           title: 'Helseprodukt',
           subject_code: 'hel2',
-          contains_valid_datasets: false,
         },
       ],
       subjectFields,
