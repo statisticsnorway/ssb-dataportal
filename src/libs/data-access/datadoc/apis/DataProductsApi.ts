@@ -33,10 +33,14 @@ import {
 
 export interface GetDataProductByShortNameRequest {
     shortName: string;
+    containsSharedDatasets?: boolean | null;
+    containsValidDatasets?: boolean | null;
 }
 
 export interface ListDataProductsRequest {
     productType?: DataProductType | null;
+    containsSharedDatasets?: boolean | null;
+    containsValidDatasets?: boolean | null;
     page?: number;
     pageSize?: number;
 }
@@ -51,6 +55,8 @@ export interface DataProductsApiInterface {
     /**
      * 
      * @param {string} shortName 
+     * @param {boolean} [containsSharedDatasets] 
+     * @param {boolean} [containsValidDatasets] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof DataProductsApiInterface
@@ -64,6 +70,8 @@ export interface DataProductsApiInterface {
     /**
      * 
      * @param {DataProductType} [productType] 
+     * @param {boolean} [containsSharedDatasets] 
+     * @param {boolean} [containsValidDatasets] 
      * @param {number} [page] 
      * @param {number} [pageSize] 
      * @param {*} [options] Override http request option.
@@ -94,6 +102,14 @@ export class DataProductsApi extends runtime.BaseAPI implements DataProductsApiI
         }
 
         const queryParameters: any = {};
+
+        if (requestParameters['containsSharedDatasets'] != null) {
+            queryParameters['contains-shared-datasets'] = requestParameters['containsSharedDatasets'];
+        }
+
+        if (requestParameters['containsValidDatasets'] != null) {
+            queryParameters['contains-valid-datasets'] = requestParameters['containsValidDatasets'];
+        }
 
         const headerParameters: runtime.HTTPHeaders = {};
 
@@ -132,7 +148,15 @@ export class DataProductsApi extends runtime.BaseAPI implements DataProductsApiI
         const queryParameters: any = {};
 
         if (requestParameters['productType'] != null) {
-            queryParameters['productType'] = requestParameters['productType'];
+            queryParameters['product-type'] = requestParameters['productType'];
+        }
+
+        if (requestParameters['containsSharedDatasets'] != null) {
+            queryParameters['contains-shared-datasets'] = requestParameters['containsSharedDatasets'];
+        }
+
+        if (requestParameters['containsValidDatasets'] != null) {
+            queryParameters['contains-valid-datasets'] = requestParameters['containsValidDatasets'];
         }
 
         if (requestParameters['page'] != null) {
