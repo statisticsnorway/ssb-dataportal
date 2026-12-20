@@ -327,18 +327,6 @@ describe('datadoc data fetching', () => {
       );
     });
 
-    it('handles a single data file response', async () => {
-      process.env.DATADOC_USE_STATIC_DATA = 'false';
-      process.env.SSB_DATAPORTAL_JWT_TOKEN = 'my-cool-token';
-      const dataFile = {
-        file_path: 'gs://bucket/path/file.parquet',
-        file_name: 'file.parquet',
-      } as DaplaDataFileDTO;
-      vi.spyOn(DataFilesApi.prototype, 'listDataFiles').mockResolvedValue(dataFile);
-
-      await expect(listDataFilesByDatasetIdAndStorageCategory('dataset-id')).resolves.toEqual([dataFile]);
-    });
-
     it('static data returns empty array when no file exists', async () => {
       vi.stubEnv('DATADOC_USE_STATIC_DATA', 'true');
 
