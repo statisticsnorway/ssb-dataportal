@@ -5,8 +5,9 @@ All URIs are relative to *http://localhost*
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**createOrUpdateDaplaDataFile**](DataFilesApi.md#createorupdatedapladatafile) | **POST** /data-files |  |
+| [**getDataFileByFilePath**](DataFilesApi.md#getdatafilebyfilepath) | **GET** /data-files/by-path |  |
 | [**listDataFiles**](DataFilesApi.md#listdatafiles) | **GET** /data-files |  |
-| [**registerDataFileVariables**](DataFilesApi.md#registerdatafilevariables) | **POST** /data-files//variables |  |
+| [**registerDataFileVariables**](DataFilesApi.md#registerdatafilevariables) | **POST** /data-files/variables |  |
 
 
 
@@ -82,9 +83,79 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## getDataFileByFilePath
+
+> DaplaDataFileDTO getDataFileByFilePath(filePath)
+
+
+
+### Example
+
+```ts
+import {
+  Configuration,
+  DataFilesApi,
+} from '';
+import type { GetDataFileByFilePathRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: keycloak-token
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new DataFilesApi(config);
+
+  const body = {
+    // string
+    filePath: filePath_example,
+  } satisfies GetDataFileByFilePathRequest;
+
+  try {
+    const data = await api.getDataFileByFilePath(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **filePath** | `string` |  | [Defaults to `undefined`] |
+
+### Return type
+
+[**DaplaDataFileDTO**](DaplaDataFileDTO.md)
+
+### Authorization
+
+[keycloak-token](../README.md#keycloak-token)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `application/problem+json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Get the Dapla Data File by its file path. |  -  |
+| **404** | Not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## listDataFiles
 
-> ListDataFiles200Response listDataFiles(datasetId, storageCategory, variableIds, variableShortName, containsDataFrom, containsDataUntil, storageLocationName, hasVariables, page, pageSize)
+> DaplaDataFilePageResponse listDataFiles(datasetId, storageCategory, variableIds, variableShortName, containsDataFrom, containsDataUntil, storageLocationName, hasVariables, page, pageSize)
 
 
 
@@ -158,7 +229,7 @@ example().catch(console.error);
 
 ### Return type
 
-[**ListDataFiles200Response**](ListDataFiles200Response.md)
+[**DaplaDataFilePageResponse**](DaplaDataFilePageResponse.md)
 
 ### Authorization
 
@@ -174,14 +245,13 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | List Dapla Data Files. Timestamps are returned in UTC. Files with invalid date or path metadata are included with their file path and file name, but without optional metadata. Pagination counts include these files. |  -  |
-| **404** | Not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
 ## registerDataFileVariables
 
-> registerDataFileVariables(createDataFileVariables)
+> registerDataFileVariables(filePath, createDataFileVariables)
 
 
 
@@ -203,6 +273,8 @@ async function example() {
   const api = new DataFilesApi(config);
 
   const body = {
+    // string
+    filePath: filePath_example,
     // CreateDataFileVariables
     createDataFileVariables: {"variables":[{"name":"person_id","repetition_type":"REQUIRED","physical_type":"INT64"},{"name":"tags","repetition_type":"OPTIONAL","logical_type":{"type":"LIST"},"children":[{"name":"list","repetition_type":"REPEATED","children":[{"name":"element","repetition_type":"OPTIONAL","physical_type":"BYTE_ARRAY","logical_type":{"type":"STRING"}}]}]}]},
   } satisfies RegisterDataFileVariablesRequest;
@@ -224,6 +296,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
+| **filePath** | `string` |  | [Defaults to `undefined`] |
 | **createDataFileVariables** | [CreateDataFileVariables](CreateDataFileVariables.md) |  | |
 
 ### Return type

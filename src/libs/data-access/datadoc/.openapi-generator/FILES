@@ -21,7 +21,6 @@ docs/DatasetVariableDTO.md
 docs/DatasetVariablePageResponse.md
 docs/DatasetsApi.md
 docs/FileType.md
-docs/ListDataFiles200Response.md
 docs/LogicalType.md
 docs/LogicalTypeKind.md
 docs/NamingViolation.md
@@ -56,7 +55,6 @@ models/DatasetState.ts
 models/DatasetVariableDTO.ts
 models/DatasetVariablePageResponse.ts
 models/FileType.ts
-models/ListDataFiles200Response.ts
 models/LogicalType.ts
 models/LogicalTypeKind.ts
 models/NamingViolation.ts
