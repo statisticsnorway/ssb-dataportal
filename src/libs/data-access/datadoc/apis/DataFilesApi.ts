@@ -17,7 +17,8 @@ import * as runtime from '../runtime';
 import type {
   CreateDaplaDataFile,
   CreateDataFileVariables,
-  ListDataFiles200Response,
+  DaplaDataFileDTO,
+  DaplaDataFilePageResponse,
   Problem,
   StorageCategory,
 } from '../models/index';
@@ -26,8 +27,10 @@ import {
     CreateDaplaDataFileToJSON,
     CreateDataFileVariablesFromJSON,
     CreateDataFileVariablesToJSON,
-    ListDataFiles200ResponseFromJSON,
-    ListDataFiles200ResponseToJSON,
+    DaplaDataFileDTOFromJSON,
+    DaplaDataFileDTOToJSON,
+    DaplaDataFilePageResponseFromJSON,
+    DaplaDataFilePageResponseToJSON,
     ProblemFromJSON,
     ProblemToJSON,
     StorageCategoryFromJSON,
@@ -36,6 +39,10 @@ import {
 
 export interface CreateOrUpdateDaplaDataFileRequest {
     createDaplaDataFile: CreateDaplaDataFile;
+}
+
+export interface GetDataFileByFilePathRequest {
+    filePath: string;
 }
 
 export interface ListDataFilesRequest {
@@ -52,6 +59,7 @@ export interface ListDataFilesRequest {
 }
 
 export interface RegisterDataFileVariablesRequest {
+    filePath: string;
     createDataFileVariables: CreateDataFileVariables;
 }
 
@@ -77,6 +85,19 @@ export interface DataFilesApiInterface {
 
     /**
      * 
+     * @param {string} filePath 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DataFilesApiInterface
+     */
+    getDataFileByFilePathRaw(requestParameters: GetDataFileByFilePathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DaplaDataFileDTO>>;
+
+    /**
+     */
+    getDataFileByFilePath(requestParameters: GetDataFileByFilePathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DaplaDataFileDTO>;
+
+    /**
+     * 
      * @param {string} [datasetId] 
      * @param {StorageCategory} [storageCategory] 
      * @param {Array<string>} [variableIds] 
@@ -91,14 +112,15 @@ export interface DataFilesApiInterface {
      * @throws {RequiredError}
      * @memberof DataFilesApiInterface
      */
-    listDataFilesRaw(requestParameters: ListDataFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListDataFiles200Response>>;
+    listDataFilesRaw(requestParameters: ListDataFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DaplaDataFilePageResponse>>;
 
     /**
      */
-    listDataFiles(requestParameters: ListDataFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListDataFiles200Response>;
+    listDataFiles(requestParameters: ListDataFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DaplaDataFilePageResponse>;
 
     /**
      * 
+     * @param {string} filePath 
      * @param {CreateDataFileVariables} createDataFileVariables 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -163,7 +185,53 @@ export class DataFilesApi extends runtime.BaseAPI implements DataFilesApiInterfa
 
     /**
      */
-    async listDataFilesRaw(requestParameters: ListDataFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListDataFiles200Response>> {
+    async getDataFileByFilePathRaw(requestParameters: GetDataFileByFilePathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DaplaDataFileDTO>> {
+        if (requestParameters['filePath'] == null) {
+            throw new runtime.RequiredError(
+                'filePath',
+                'Required parameter "filePath" was null or undefined when calling getDataFileByFilePath().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['filePath'] != null) {
+            queryParameters['file-path'] = requestParameters['filePath'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("keycloak-token", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/data-files/by-path`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => DaplaDataFileDTOFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async getDataFileByFilePath(requestParameters: GetDataFileByFilePathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DaplaDataFileDTO> {
+        const response = await this.getDataFileByFilePathRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     */
+    async listDataFilesRaw(requestParameters: ListDataFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DaplaDataFilePageResponse>> {
         const queryParameters: any = {};
 
         if (requestParameters['datasetId'] != null) {
@@ -226,12 +294,12 @@ export class DataFilesApi extends runtime.BaseAPI implements DataFilesApiInterfa
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListDataFiles200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => DaplaDataFilePageResponseFromJSON(jsonValue));
     }
 
     /**
      */
-    async listDataFiles(requestParameters: ListDataFilesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListDataFiles200Response> {
+    async listDataFiles(requestParameters: ListDataFilesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DaplaDataFilePageResponse> {
         const response = await this.listDataFilesRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -239,6 +307,13 @@ export class DataFilesApi extends runtime.BaseAPI implements DataFilesApiInterfa
     /**
      */
     async registerDataFileVariablesRaw(requestParameters: RegisterDataFileVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        if (requestParameters['filePath'] == null) {
+            throw new runtime.RequiredError(
+                'filePath',
+                'Required parameter "filePath" was null or undefined when calling registerDataFileVariables().'
+            );
+        }
+
         if (requestParameters['createDataFileVariables'] == null) {
             throw new runtime.RequiredError(
                 'createDataFileVariables',
@@ -247,6 +322,10 @@ export class DataFilesApi extends runtime.BaseAPI implements DataFilesApiInterfa
         }
 
         const queryParameters: any = {};
+
+        if (requestParameters['filePath'] != null) {
+            queryParameters['file-path'] = requestParameters['filePath'];
+        }
 
         const headerParameters: runtime.HTTPHeaders = {};
 
@@ -261,7 +340,7 @@ export class DataFilesApi extends runtime.BaseAPI implements DataFilesApiInterfa
             }
         }
 
-        let urlPath = `/data-files//variables`;
+        let urlPath = `/data-files/variables`;
 
         const response = await this.request({
             path: urlPath,

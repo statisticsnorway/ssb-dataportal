@@ -109,29 +109,10 @@ paths:
           content:
             application/json:
               schema:
-                oneOf:
-                  - $ref: "#/components/schemas/DaplaDataFilePageResponse"
-                  - $ref: "#/components/schemas/DaplaDataFileDTO"
-              example: null
+                $ref: "#/components/schemas/DaplaDataFilePageResponse"
             application/problem+json:
               schema:
-                oneOf:
-                  - $ref: "#/components/schemas/DaplaDataFilePageResponse"
-                  - $ref: "#/components/schemas/DaplaDataFileDTO"
-              example: null
-        "404":
-          description: Not found
-          content:
-            application/problem+json:
-              schema:
-                $ref: https://opensource.zalando.com/restful-api-guidelines/models/problem-1.0.1.yaml#/Problem
-              examples:
-                Not found:
-                  value:
-                    type: about:blank
-                    status: 404
-                    detail: Not found
-                    parameters: {}
+                $ref: "#/components/schemas/DaplaDataFilePageResponse"
     post:
       tags:
         - Data Files
@@ -194,11 +175,63 @@ paths:
                       The active job is 01JD9ZR7.
       security:
         - metamapper-datadoc-m2m: []
-  /data-files//variables:
+  /data-files/by-path:
+    get:
+      tags:
+        - Data Files
+      operationId: getDataFileByFilePath
+      parameters:
+        - name: file-path
+          in: query
+          required: true
+          explode: false
+          schema:
+            type: string
+          content:
+            application/json:
+              examples:
+                example:
+                  value: gs://ssb-staging-dapla-felles-data-delt/datadoc/utdata/person-data_p2021_p2022_v2.parquet
+      responses:
+        "200":
+          description: Get the Dapla Data File by its file path.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DaplaDataFileDTO"
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/DaplaDataFileDTO"
+        "404":
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: https://opensource.zalando.com/restful-api-guidelines/models/problem-1.0.1.yaml#/Problem
+              examples:
+                Not found:
+                  value:
+                    type: about:blank
+                    status: 404
+                    detail: Not found
+                    parameters: {}
+  /data-files/variables:
     post:
       tags:
         - Data Files
       operationId: registerDataFileVariables
+      parameters:
+        - name: file-path
+          in: query
+          required: true
+          explode: false
+          schema:
+            type: string
+          content:
+            application/json:
+              examples:
+                example:
+                  value: gs://ssb-staging-dapla-felles-data-delt/datadoc/utdata/person-data_p2021_p2022_v2.parquet
       requestBody:
         content:
           application/json:
