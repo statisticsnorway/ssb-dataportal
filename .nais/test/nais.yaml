@@ -27,8 +27,10 @@ spec:
     min: 1
   resources:
     requests:
-      cpu: 100m
-      memory: 200Mi
+      cpu: 50m
+      memory: 288Mi
+    limits:
+      memory: 416Mi
   envFrom:
     - secret: dataportalen
   env:
